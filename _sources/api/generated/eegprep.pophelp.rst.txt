@@ -1,0 +1,6 @@
+﻿pophelp
+=======
+
+.. currentmodule:: eegprep
+
+.. autofunction:: pophelp

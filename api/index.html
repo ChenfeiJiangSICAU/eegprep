@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Functions &#8212; EEGPrep manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92c3505e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/logo.jpg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Core and Session" href="core_and_session.html" />
+    <link rel="prev" title="Channel Interpolation for Bad Channel Recovery" href="../auto_examples/plot_channel_interpolation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the EEGPrep manual..."
+         aria-label="Search the EEGPrep manual..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">eegprep</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core_and_session.html">Core and Session</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_and_console.html">GUI and Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_loading_and_saving.html">Data Loading and Saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bids.html">BIDS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preprocessing_and_artifacts.html">Preprocessing and Artifacts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="epoching_and_selection.html">Epoching and Selection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ica_and_components.html">ICA and Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filtering_and_signal_processing.html">Filtering and Signal Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_frequency.html">Time-Frequency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting_and_topography.html">Plotting and Topography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_utilities.html">Numerical Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="statistics.html">Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="study_workflows.html">STUDY Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interactive_pop_workflows.html">Interactive Pop Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">Extension SDK and Registry</a></li>
+
+
+
+
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Functions</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="functions">
+<span id="api-reference"></span><h1>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h1>
+<p>Every public EEGPrep function and class, grouped by task. Select a group to
+see its functions.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="core_and_session.html">Core and Session</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EEGPrepSession.html">EEGPrepSession</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EEG_OPTIONS.html">EEG_OPTIONS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_readoptions.html">eeg_readoptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.disp.html">disp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_helphelp.html">eeg_helphelp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_hist.html">eeg_hist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.gethelpvar.html">gethelpvar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.getkeyval.html">getkeyval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.helpforexe.html">helpforexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.is_sccn.html">is_sccn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.iseeglabdeployed.html">iseeglabdeployed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.vararg2str.html">vararg2str</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EEGobj.html">EEGobj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.checkset.html">checkset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.compare.html">compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_checkset.html">eeg_checkset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_checkchanlocs.html">eeg_checkchanlocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_checkset_strict_mode.html">eeg_checkset_strict_mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_compare.html">eeg_compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_context.html">eeg_context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_emptyset.html">eeg_emptyset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_eventhist.html">eeg_eventhist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_eventtypes.html">eeg_eventtypes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_getepochevent.html">eeg_getepochevent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_getdatact.html">eeg_getdatact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_getversion.html">eeg_getversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_insertbound.html">eeg_insertbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_urlatency.html">eeg_urlatency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_retrieve.html">eeg_retrieve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_store.html">eeg_store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_time2prev.html">eeg_time2prev</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegh.html">eegh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeglab.html">eeglab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeglab_execmenu.html">eeglab_execmenu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.unique_cell_string.html">unique_cell_string</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui_and_console.html">GUI and Console</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CallbackSpec.html">CallbackSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ConsoleDatasetResult.html">ConsoleDatasetResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ConsolePopResult.html">ConsolePopResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ControlSpec.html">ControlSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.DialogSpec.html">DialogSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EEGPrepConsoleWorkspace.html">EEGPrepConsoleWorkspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.bundled_plugins.html">bundled_plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_multieegplot.html">eeg_multieegplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegplot.html">eegplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.errordlg2.html">errordlg2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.finputcheck.html">finputcheck</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.format_plugin_menu.html">format_plugin_menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.gui.html">gui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.inputdlg2.html">inputdlg2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.inputgui.html">inputgui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.listdlg2.html">listdlg2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.plugin_menu.html">plugin_menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.plugin_status.html">plugin_status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.pophelp.html">pophelp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.questdlg2.html">questdlg2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.select_multiple_datasets.html">select_multiple_datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.supergui.html">supergui</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_loading_and_saving.html">Data Loading and Saving</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.biosig2eeglabevent.html">biosig2eeglabevent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.cart2topo.html">cart2topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.chancenter.html">chancenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.convertlocs.html">convertlocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.coregister.html">coregister</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.decodechan.html">decodechan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg2mne.html">eeg2mne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_chaninds.html">eeg_chaninds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_decodechan.html">eeg_decodechan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_eeg2mne.html">eeg_eeg2mne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_mne2eeg.html">eeg_mne2eeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_mne2eeg_epochs.html">eeg_mne2eeg_epochs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_matchchans.html">eeg_matchchans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_mergechan.html">eeg_mergechan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_mergelocs.html">eeg_mergelocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.floatread.html">floatread</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.floatwrite.html">floatwrite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.loadcnt.html">loadcnt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.loadeeg.html">loadeeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.loadtxt.html">loadtxt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.loadset.html">loadset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.MemmapData.html">MemmapData</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.mmo.html">mmo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.getchanlist.html">getchanlist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.mne2eeg.html">mne2eeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.mne2eeg_epochs.html">mne2eeg_epochs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.openbdf.html">openbdf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.parsetxt.html">parsetxt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.pop_loadbv.html">pop_loadbv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.pop_loadcnt.html">pop_loadcnt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readbdf.html">readbdf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.read_erpss.html">read_erpss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readegi.html">readegi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readegihdr.html">readegihdr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readeetraklocs.html">readeetraklocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readegilocs.html">readegilocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readelp.html">readelp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readlocs.html">readlocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readneurodat.html">readneurodat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.readtxtfile.html">readtxtfile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.saveset.html">saveset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.snapread.html">snapread</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.shortread.html">shortread</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.writelocs.html">writelocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.writegdf.html">writegdf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_loading_and_saving.html#brainvision-recordings">BrainVision recordings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bids.html">BIDS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.bids_list_eeg_files.html">bids_list_eeg_files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.bids_preproc.html">bids_preproc</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="preprocessing_and_artifacts.html">Preprocessing and Artifacts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_artifacts.html">clean_artifacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_asr.html">clean_asr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_channels.html">clean_channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_channels_nolocs.html">clean_channels_nolocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_drifts.html">clean_drifts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_flatlines.html">clean_flatlines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_rawdata_vis_artifacts.html">clean_rawdata_vis_artifacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_rawdata_vis_artifacts_diagnostics.html">clean_rawdata_vis_artifacts_diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.clean_windows.html">clean_windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.correct_mc.html">correct_mc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.correctfit.html">correctfit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_amplitudearea.html">eeg_amplitudearea</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_eegrej.html">eeg_eegrej</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_interp.html">eeg_interp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_rejsuperpose.html">eeg_rejsuperpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_timeinterp.html">eeg_timeinterp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeglab_clean_artifacts.html">eeglab_clean_artifacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegrej.html">eegrej</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegthresh.html">eegthresh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.entropy_rej.html">entropy_rej</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.interp.html">interp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.jointprob.html">jointprob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.kurt.html">kurt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.realproba.html">realproba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rejkurt.html">rejkurt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rejtrend.html">rejtrend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.reref.html">reref</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.resample.html">resample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rmbase.html">rmbase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rsadjust.html">rsadjust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rsfit.html">rsfit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rsget.html">rsget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rspdfsolv.html">rspdfsolv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rspfunc.html">rspfunc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.signalstat.html">signalstat</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="epoching_and_selection.html">Epoching and Selection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_addnewevents.html">eeg_addnewevents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_boundarytype.html">eeg_boundarytype</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_findboundaries.html">eeg_findboundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_getepochevent.html">eeg_getepochevent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_insertbound.html">eeg_insertbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_lat2point.html">eeg_lat2point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_ms2f.html">eeg_ms2f</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_point2lat.html">eeg_point2lat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_regepochs.html">eeg_regepochs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_urlatency.html">eeg_urlatency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.epoch.html">epoch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eventalign.html">eventalign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eventlock.html">eventlock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.findboundaries.html">findboundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.lat2point.html">lat2point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.point2lat.html">point2lat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.select.html">select</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ica_and_components.html">ICA and Components</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ICL_feature_extractor.html">ICL_feature_extractor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ICADefaults.html">ICADefaults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.compvar.html">compvar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_amica.html">eeg_amica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_autocorr.html">eeg_autocorr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_autocorr_fftw.html">eeg_autocorr_fftw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_autocorr_welch.html">eeg_autocorr_welch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_getica.html">eeg_getica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_icalabelstat.html">eeg_icalabelstat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_icflag.html">eeg_icflag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_picard.html">eeg_picard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_pv.html">eeg_pv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_pvaf.html">eeg_pvaf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_rpsd.html">eeg_rpsd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eeg_runica.html">eeg_runica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.icaact.html">icaact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.icadefs.html">icadefs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.icaproj.html">icaproj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.icavar.html">icavar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.iclabel.html">iclabel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.iclabel_async.html">iclabel_async</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.optimal_kmeans.html">optimal_kmeans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.picard.html">picard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.posact.html">posact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.promax.html">promax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.robust_kmeans.html">robust_kmeans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.spher.html">spher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runamica.html">runamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runica.html">runica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runica_ml2.html">runica_ml2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runica_mlb.html">runica_mlb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runicalowmem.html">runicalowmem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runpca.html">runpca</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.runpca2.html">runpca2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.varimax.html">varimax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.varsort.html">varsort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.zica.html">zica</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="filtering_and_signal_processing.html">Filtering and Signal Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.blockave.html">blockave</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.dftfilt.html">dftfilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.dftfilt2.html">dftfilt2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.dftfilt3.html">dftfilt3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.design_eegfiltnew.html">design_eegfiltnew</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegfilt.html">eegfilt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.env.html">env</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.fir_filterdcpadded.html">fir_filterdcpadded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.firfiltreport.html">firfiltreport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.firfiltsplit.html">firfiltsplit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.firgauss.html">firgauss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.firws.html">firws</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.firwsord.html">firwsord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.getipsph.html">getipsph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.invfirwsord.html">invfirwsord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.invkaiserbeta.html">invkaiserbeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.kaiserbeta.html">kaiserbeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.minphaserceps.html">minphaserceps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.movav.html">movav</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.plotfresp.html">plotfresp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rmart.html">rmart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.rmsave.html">rmsave</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.windows.html">windows</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="time_frequency.html">Time-Frequency</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="time_frequency.html#spectrum-summaries">Spectrum summaries</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plotting_and_topography.html">Plotting and Topography</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.savefig.html">savefig</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.hist2.html">hist2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.axcopy.html">axcopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.cbar.html">cbar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.copyaxis.html">copyaxis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegplot2event.html">eegplot2event</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegplot2trial.html">eegplot2trial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.envtopo.html">envtopo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.erpimage.html">erpimage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.forcelocs.html">forcelocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.headplot.html">headplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.plotcurve.html">plotcurve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.plottopo.html">plottopo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.sbplot.html">sbplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.slider.html">slider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.spectopo.html">spectopo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.timtopo.html">timtopo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.gradmap.html">gradmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.gradplot.html">gradplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.imagesclogy.html">imagesclogy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.imagescloglog.html">imagescloglog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.show_events.html">show_events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.setfont.html">setfont</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.eegmovie.html">eegmovie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.headmovie.html">headmovie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.seemovie.html">seemovie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.topoplot.html">topoplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.loc_subsets.html">loc_subsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.vis_artifacts.html">vis_artifacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.vis_artifacts_diagnostics.html">vis_artifacts_diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting_and_topography.html#low-level-eeglab-plotting-workflows">Low-level EEGLAB plotting workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting_and_topography.html#erp-images">ERP images</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_utilities.html">Numerical Utilities</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="numerical_utilities.html#indexing-and-compatibility">Indexing and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_utilities.html#peaks-summaries-and-transforms">Peaks, summaries, and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_utilities.html#matching-and-component-projections">Matching and component projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_utilities.html#low-level-compatibility-helpers">Low-level compatibility helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="statistics.html">Statistics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="statistics.html#condition-tests">Condition Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="statistics.html#multiple-comparisons-and-surrogates">Multiple Comparisons and Surrogates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="statistics.html#data-helpers">Data Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="statistics.html#clustering">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="statistics.html#effective-dimensionality">Effective Dimensionality</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="study_workflows.html">STUDY Workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#study-setup-and-validation">Study Setup and Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#clustering">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#measures">Measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#plot-and-statistics-parameters">Plot and Statistics Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#plotting">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="study_workflows.html#other">Other</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interactive_pop_workflows.html">Interactive Pop Workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#loading-and-saving">Loading and Saving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#event-and-epoch-tables">Event and Epoch Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#preprocessing">Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#ica-and-components">ICA and Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#plotting-and-review">Plotting and Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#study">STUDY</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive_pop_workflows.html#other">Other</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">Extension SDK and Registry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#minimal-extension-entry-point">Minimal extension entry point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#status-model">Status model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#catalog-and-governance">Catalog and Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#author-test-harness">Author Test Harness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#extension-manager-and-catalog">Extension Manager and catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#authoring-examples">Authoring examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html#api-reference">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CATALOG_SCHEMA_VERSION.html">CATALOG_SCHEMA_VERSION</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CatalogValidationIssue.html">CatalogValidationIssue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CatalogValidationOptions.html">CatalogValidationOptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CatalogValidationReport.html">CatalogValidationReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EXTENSION_COMPATIBILITY_POLICY.html">EXTENSION_COMPATIBILITY_POLICY</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EXTENSION_CURATION_POLICY_URL.html">EXTENSION_CURATION_POLICY_URL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EXTENSION_NAMING_PREFIX.html">EXTENSION_NAMING_PREFIX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.EXTENSION_TRUST_MESSAGE.html">EXTENSION_TRUST_MESSAGE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionSpec.html">ExtensionSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionRegistry.html">ExtensionRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionRecord.html">ExtensionRecord</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionStatus.html">ExtensionStatus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionSourceType.html">ExtensionSourceType</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionCatalog.html">ExtensionCatalog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionCatalogEntry.html">ExtensionCatalogEntry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.CatalogSourceType.html">CatalogSourceType</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionAction.html">ExtensionAction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionPopFunction.html">ExtensionPopFunction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionMenu.html">ExtensionMenu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionDependency.html">ExtensionDependency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionResource.html">ExtensionResource</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionLoadError.html">ExtensionLoadError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionValidationResult.html">ExtensionValidationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.ExtensionTestHarness.html">ExtensionTestHarness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.LazyImport.html">LazyImport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.assert_extension_entry_point_loads.html">assert_extension_entry_point_loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.check_extension_compatibility.html">check_extension_compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.discover_extensions.html">discover_extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.extension_version_satisfies.html">extension_version_satisfies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.load_catalog_entries.html">load_catalog_entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.validate_catalog_entries.html">validate_catalog_entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.validate_catalog_file.html">validate_catalog_file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.validate_extension_spec.html">validate_extension_spec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.load_extension_catalog.html">load_extension_catalog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.build_safe_install_commands.html">build_safe_install_commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/eegprep.build_safe_update_commands.html">build_safe_update_commands</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../auto_examples/plot_channel_interpolation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Channel Interpolation for Bad Channel Recovery</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="core_and_session.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Core and Session</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, EEGPrep contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

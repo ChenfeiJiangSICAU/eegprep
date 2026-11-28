@@ -1,0 +1,9 @@
+﻿EEGPrepConsoleWorkspace
+=======================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: EEGPrepConsoleWorkspace
+   :members:
+   :inherited-members:
+   :show-inheritance:

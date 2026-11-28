@@ -1,0 +1,6 @@
+﻿rsadjust
+========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: rsadjust

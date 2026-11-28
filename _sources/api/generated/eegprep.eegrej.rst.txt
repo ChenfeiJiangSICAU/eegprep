@@ -1,0 +1,6 @@
+﻿eegrej
+======
+
+.. currentmodule:: eegprep
+
+.. autofunction:: eegrej

@@ -1,0 +1,6 @@
+﻿rspdfsolv
+=========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: rspdfsolv

@@ -1,0 +1,9 @@
+﻿ExtensionPopFunction
+====================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionPopFunction
+   :members:
+   :inherited-members:
+   :show-inheritance:

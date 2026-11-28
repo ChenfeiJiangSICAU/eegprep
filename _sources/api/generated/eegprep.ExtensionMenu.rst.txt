@@ -1,0 +1,9 @@
+﻿ExtensionMenu
+=============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionMenu
+   :members:
+   :inherited-members:
+   :show-inheritance:

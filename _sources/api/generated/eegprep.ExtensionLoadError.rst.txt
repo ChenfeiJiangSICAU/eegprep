@@ -1,0 +1,6 @@
+﻿ExtensionLoadError
+==================
+
+.. currentmodule:: eegprep
+
+.. autoexception:: ExtensionLoadError

@@ -1,0 +1,9 @@
+﻿ExtensionValidationResult
+=========================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionValidationResult
+   :members:
+   :inherited-members:
+   :show-inheritance:

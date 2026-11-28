@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Preprocessing Pipeline &#8212; EEGPrep manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92c3505e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/preprocessing_pipeline';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/logo.jpg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ICA, ICLabel, Rejection, and Visual Diagnostics" href="ica_rejection.html" />
+    <link rel="prev" title="MNE-Python Integration" href="mne_integration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the EEGPrep manual..."
+         aria-label="Search the EEGPrep manual..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">eegprep</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">Concepts Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contracts.html">EEG and Session Contracts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eeglab_migration.html">EEGLAB Migration Notes</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gui_console_session.html">GUI and Console Together</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_tutorials.html">GUI Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interactive_console.html">Interactive Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_cli.html">Agent-Friendly EEGPrep CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting_workflows.html">Scripting Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mne_integration.html">MNE-Python Integration</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Preprocessing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ica_rejection.html">ICA, ICLabel, Rejection, and Visual Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eegbrowser.html">EEGBrowser Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bids_workflow.html">BIDS Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage.html">Large-Dataset Storage</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="study_workflows.html">STUDY Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Bundled Plugins and Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">External Extensions</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="extension_curation.html">Extension Curation and Catalog Policy</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gui_help_menus.html">GUI and Help Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visual_parity.html">Visual Parity Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced_topics.html">Advanced Topics</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Preprocessing Pipeline</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="preprocessing-pipeline">
+<span id="id1"></span><h1>Preprocessing Pipeline<a class="headerlink" href="#preprocessing-pipeline" title="Link to this heading">#</a></h1>
+<p>This page describes a practical preprocessing order in EEGPrep.
+It is not a mandatory recipe for every experiment. Adapt thresholds and review
+steps to your data, task, and lab standards.</p>
+<section id="recommended-order">
+<h2>Recommended Order<a class="headerlink" href="#recommended-order" title="Link to this heading">#</a></h2>
+<div class="eegprep-path">
+  <p>Load data and verify channel locations, sampling rate, events, and data
+  shape.</p>
+  <p>Select or remove channels that should not enter EEG cleaning.</p>
+  <p>Filter or clean continuous data before epoching.</p>
+  <p>Resample when lower sampling rate is appropriate for the analysis.</p>
+  <p>Run ICA on cleaned continuous or appropriate epoched data.</p>
+  <p>Classify and inspect components with ICLabel and property dashboards.</p>
+  <p>Epoch, reject, baseline correct, and save reviewed datasets.</p>
+</div></section>
+<section id="start-from-sample-data">
+<h2>Start From Sample Data<a class="headerlink" href="#start-from-sample-data" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_loadset</span>
+
+<span class="n">EEG</span> <span class="o">=</span> <span class="n">pop_loadset</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;sample_data&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;eeglab_data.set&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">EEG</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">EEG</span><span class="p">[</span><span class="s2">&quot;srate&quot;</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">EEG</span><span class="p">[</span><span class="s2">&quot;event&quot;</span><span class="p">]))</span>
+</pre></div>
+</div>
+</section>
+<section id="select-data-and-channels">
+<h2>Select Data and Channels<a class="headerlink" href="#select-data-and-channels" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> for user-facing channel, point, time, trial, and event
+selection. The input dataset is deep-copied and is not modified, and the
+returned samples keep the input dtype:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_select</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_select</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>GUI path: <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">&gt;</span> <span class="pre">Select</span> <span class="pre">data</span></code>. Channel/component values in GUI dialogs are
+EEGLAB-facing one-based values. <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> then checks event consistency:
+a leading boundary whose duration is less than one sample is removed, a leading
+boundary latency in (0, 1) is set to 0.5, events with an epoch number outside
+the dataset are removed, and the remaining events are sorted by epoch, then
+latency. Once any event has a duration, an empty or missing duration on
+another event is 0. A NaN duration is kept. Consecutive boundary-list entries
+that share a latency, taken in event order before that sort, chain their
+durations into the last entry of the run. A later boundary at the same latency
+stays separate when a different latency stands between the two entries.
+Boundary latencies 20, 20, 30, and 20 with durations 4, 1, 8, and 2 sort to
+latency 20 duration 5, latency 20 duration 2, and latency 30 duration 8.</p>
+</section>
+<section id="filter">
+<h2>Filter<a class="headerlink" href="#filter" title="Link to this heading">#</a></h2>
+<p>The usual FIR filtering entry point is <code class="docutils literal notranslate"><span class="pre">pop_eegfiltnew</span></code>. The input dataset
+is left unchanged. Samples are filtered in float64 and restored to float32
+when the input samples were float32:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_eegfiltnew</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_eegfiltnew</span><span class="p">(</span>
+    <span class="n">EEG</span><span class="p">,</span>
+    <span class="n">locutoff</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">hicutoff</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
+    <span class="n">plotfreqz</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>GUI path: <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Filter</span> <span class="pre">the</span> <span class="pre">data</span></code>. The wrapper uses bundled FIRFilt-style
+Hamming-window defaults, respects continuous-data boundary events, clears stale
+ICA activations, and returns a replayable history command. <code class="docutils literal notranslate"><span class="pre">minphase=True</span></code>
+converts the FIR to minimum phase with the real cepstrum before causal filtering.
+<code class="docutils literal notranslate"><span class="pre">usefftfilt=True</span></code> filters each segment by overlap-add, so a missing sample
+stays inside the FFT block that contains it. Each applied design is appended
+to <code class="docutils literal notranslate"><span class="pre">EEG[&quot;etc&quot;][&quot;eegfiltnew&quot;]</span></code>: sampling rate, 1-based channels, phase,
+passband edges, -6 dB cutoffs, order, transition width, <code class="docutils literal notranslate"><span class="pre">revfilt</span></code>, and the
+coefficients. A missing passband edge is NaN. A highpass is stored as the
+reversed lowpass that was designed. Design the same FIR without
+filtering by calling <code class="docutils literal notranslate"><span class="pre">design_eegfiltnew</span></code>. The history command still records
+the options you requested.</p>
+<p>Use FIRFilt helpers for custom filter design:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_firws</span><span class="p">,</span> <span class="n">pop_firwsord</span><span class="p">,</span> <span class="n">pop_kaiserbeta</span>
+
+<span class="n">beta</span> <span class="o">=</span> <span class="n">pop_kaiserbeta</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span>
+<span class="n">order</span> <span class="o">=</span> <span class="n">pop_firwsord</span><span class="p">(</span><span class="s2">&quot;kaiser&quot;</span><span class="p">,</span> <span class="n">EEG</span><span class="p">[</span><span class="s2">&quot;srate&quot;</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)</span>
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_firws</span><span class="p">(</span>
+    <span class="n">EEG</span><span class="p">,</span>
+    <span class="n">fcutoff</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span>
+    <span class="n">ftype</span><span class="o">=</span><span class="s2">&quot;bandpass&quot;</span><span class="p">,</span>
+    <span class="n">wtype</span><span class="o">=</span><span class="s2">&quot;kaiser&quot;</span><span class="p">,</span>
+    <span class="n">warg</span><span class="o">=</span><span class="n">beta</span><span class="p">,</span>
+    <span class="n">forder</span><span class="o">=</span><span class="n">order</span><span class="p">,</span>
+    <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="clean-continuous-data">
+<h2>Clean Continuous Data<a class="headerlink" href="#clean-continuous-data" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> when you want the interactive wrapper and history
+string:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_clean_rawdata</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_clean_rawdata</span><span class="p">(</span>
+    <span class="n">EEG</span><span class="p">,</span>
+    <span class="n">FlatlineCriterion</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">ChannelCriterion</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">LineNoiseCriterion</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">Highpass</span><span class="o">=</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span>
+    <span class="n">BurstCriterion</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">WindowCriterion</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+    <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> when you need lower-level state outputs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_artifacts</span>
+
+<span class="n">clean_eeg</span><span class="p">,</span> <span class="n">highpass_state</span><span class="p">,</span> <span class="n">burst_state</span><span class="p">,</span> <span class="n">removed_channels</span> <span class="o">=</span> <span class="n">clean_artifacts</span><span class="p">(</span>
+    <span class="n">EEG</span><span class="p">,</span>
+    <span class="n">FlatlineCriterion</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">ChannelCriterion</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">LineNoiseCriterion</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">Highpass</span><span class="o">=</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span>
+    <span class="n">BurstCriterion</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">WindowCriterion</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> returns four values. Scripts that only need the cleaned EEG
+should use the first value or call <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">clean_drifts</span></code> and the channel cleaners can replace the samples of the
+dataset passed in, including a float32 array becoming float64. <code class="docutils literal notranslate"><span class="pre">clean_windows</span></code>
+leaves that dataset unchanged and returns a copy. Copy with <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code>
+before a call when the original recording must be preserved. The per-function
+behavior is in <a class="reference internal" href="plugins.html#cleaning-inputs"><span class="std std-ref">Copies, dtypes, and measured criteria</span></a>. <code class="docutils literal notranslate"><span class="pre">return_diagnostics=True</span></code> on
+<code class="docutils literal notranslate"><span class="pre">clean_channels</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_channels_nolocs</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_flatlines</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">clean_windows</span></code> returns the criteria those calls already compute.
+<code class="docutils literal notranslate"><span class="pre">clean_channels(...,</span> <span class="pre">seed=5489)</span></code> is the default RANSAC seed.</p>
+</section>
+<section id="sampling-rates">
+<h2>Sampling Rates<a class="headerlink" href="#sampling-rates" title="Link to this heading">#</a></h2>
+<p>ASR calibration designs its spectral-shaping filter for the dataset’s sampling
+rate, so ordinary clinical rates, including non-integer rates such as 258 Hz,
+need no resampling first. A rate whose default frequency breakpoints are not
+monotonic, such as 32 Hz, cannot be calibrated. <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises an error
+that names the rate. <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> warn and
+leave that recording unchanged.</p>
+<p>A calibration shorter than one 0.5 s RMS window, or one that yields fewer than
+two such windows, cannot set thresholds either. The calibration is the
+reference section, so a longer recording still raises when that section is
+shorter than one window. <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code> and names the sample or window counts. <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code>
+and <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> warn, leave the burst stage unchanged, and still run
+window removal when it was requested. On a 44-sample recording at 128 Hz the
+burst stage needs 64 samples, so with the other stages off the samples stay
+identical, including NaNs. EEGLAB prints the calibration error and returns
+before window removal.</p>
+<p>Two or three 0.5 s RMS windows make a fit width round to 0. <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code>
+raises <code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code>. <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code>
+warn, leave the recording unrepaired by ASR, keep the sampling rate, and still
+run window removal. EEGLAB indexes that width and <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> returns
+immediately (<code class="docutils literal notranslate"><span class="pre">clean_artifacts.m</span></code> lines 270-275), so the rounded sampling rate
+stays in place and the window stage does not run. A 21-channel, 89-sample
+recording at 128 Hz has two such windows.</p>
+</section>
+<section id="riemannian-asr-notes">
+<h2>Riemannian ASR Notes<a class="headerlink" href="#riemannian-asr-notes" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">clean_asr(EEG,</span> <span class="pre">useriemannian=True)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">clean_artifacts(EEG,</span> <span class="pre">Distance=&quot;Riemannian&quot;)</span></code> run Riemannian ASR.
+Calibration takes the geometric median of block covariances and sets
+component thresholds from the nonlinear eigenspace of the mixing matrix.
+Processing uses one sample covariance per chunk. A later chunk averages that
+covariance with the previous chunk along the affine-invariant geodesic.</p>
+<p><code class="docutils literal notranslate"><span class="pre">clean_asr(EEG,</span> <span class="pre">useriemannian=&quot;calib&quot;)</span></code> keeps the smaller variant: a
+Riemannian covariance during calibration, then the Euclidean ASR processor.
+Passing an unknown <code class="docutils literal notranslate"><span class="pre">useriemannian</span></code> value raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<p>Calibration does not change non-finite samples in the recording it receives.
+<code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> reflects the end of that original recording to build lookahead.
+Processing prepends its carry, then replaces non-finite samples, including
+those reflected samples, with 0.</p>
+<p>A Riemannian calibration shorter than one 0.1 s RMS window, or one with
+fewer than two such windows, raises <code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code>. The message
+names <code class="docutils literal notranslate"><span class="pre">asr_calibrate_r</span></code>, the sample counts, and the choice to record more
+data or set <code class="docutils literal notranslate"><span class="pre">BurstCriterion</span></code> off. <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> warns and leaves
+the burst stage unchanged. EEGLAB does not catch that call.</p>
+</section>
+<section id="save-and-reapply-the-asr-state">
+<h2>Save and Reapply the ASR State<a class="headerlink" href="#save-and-reapply-the-asr-state" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> can hand back the calibration it used, so the same cleaning can
+be repeated later or recorded beside a result:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_asr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eegprep.plugins.clean_rawdata.asr_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">state_from_json</span><span class="p">,</span> <span class="n">state_to_json</span>
+
+<span class="n">cleaned</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="n">clean_asr</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">return_state</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;asr_state.json&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">state_to_json</span><span class="p">(</span><span class="n">state</span><span class="p">),</span> <span class="n">handle</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;asr_state.json&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">state_from_json</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">handle</span><span class="p">))</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">clean_asr</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>  <span class="c1"># again[&quot;data&quot;] equals cleaned[&quot;data&quot;]</span>
+</pre></div>
+</div>
+<p>The state is the calibration as <code class="docutils literal notranslate"><span class="pre">asr_calibrate</span></code> (or <code class="docutils literal notranslate"><span class="pre">asr_calibrate_r</span></code> for
+full Riemannian ASR) returned it, plus the sampling rate, the channel labels in
+data order, and the processing arguments (<code class="docutils literal notranslate"><span class="pre">cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">window_len</span></code>,
+<code class="docutils literal notranslate"><span class="pre">step_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_dims</span></code>, <code class="docutils literal notranslate"><span class="pre">useriemannian</span></code>, <code class="docutils literal notranslate"><span class="pre">maxmem</span></code>). The JSON text
+holds every array as float64 and every number in its shortest exact form, so
+reading it back loses nothing. A 32-channel state is about 48 kB.</p>
+<p>Reapplying skips reference selection and calibration and processes with the
+recorded arguments. A <code class="docutils literal notranslate"><span class="pre">cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">window_len</span></code>, <code class="docutils literal notranslate"><span class="pre">step_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_dims</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ref_*</span></code>, <code class="docutils literal notranslate"><span class="pre">useriemannian</span></code>, or <code class="docutils literal notranslate"><span class="pre">maxmem</span></code> passed beside <code class="docutils literal notranslate"><span class="pre">state</span></code> must be that
+argument’s default or the value the state records (<code class="docutils literal notranslate"><span class="pre">useriemannian=False</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> both mean Euclidean); any other value raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. A state
+is checked as a stored document is, whether it comes from <code class="docutils literal notranslate"><span class="pre">return_state</span></code> or
+from a dictionary you built, and a malformed one raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming
+the key. A whole-number <code class="docutils literal notranslate"><span class="pre">step_size</span></code> such as <code class="docutils literal notranslate"><span class="pre">32.0</span></code> is recorded as an
+integer, and a fractional one raises when a state is requested.</p>
+<p>A state whose sampling rate or channel labels differ from the EEG’s raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, because a state from another montage would mix the wrong
+channels. A state recorded from an EEG without <code class="docutils literal notranslate"><span class="pre">chanlocs</span></code> has no labels. It
+fits only an EEG without labels, and a labeled state is refused for an EEG
+without them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">maxmem</span></code> fixes how many blocks processing uses, in every variant, and the
+block count changes the cleaned data. Processing reserves
+<code class="docutils literal notranslate"><span class="pre">channels</span> <span class="pre">*</span> <span class="pre">channels</span> <span class="pre">*</span> <span class="pre">lookahead_samples</span> <span class="pre">*</span> <span class="pre">24</span></code> bytes before it sizes its
+blocks. When <code class="docutils literal notranslate"><span class="pre">maxmem</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> or smaller than that, <code class="docutils literal notranslate"><span class="pre">asr_process</span></code>
+replaces it with half of the free memory, and the output then differs between
+runs and machines. The default of 64 MB is too small for 128 channels at 1 kHz
+and for 256 channels at 512 Hz. <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> emits a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> that names
+the overhead and the smallest sufficient <code class="docutils literal notranslate"><span class="pre">maxmem</span></code> when a state is requested or
+supplied with such a budget; it never raises.</p>
+<p>Identical output after reapplying holds on one platform and numerical library
+stack. Another BLAS or LAPACK build can differ in the last bits of the float
+arithmetic.</p>
+</section>
+<section id="review-rejected-segments">
+<h2>Review Rejected Segments<a class="headerlink" href="#review-rejected-segments" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vis_artifacts(clean_eeg,</span> <span class="pre">original_eeg)</span></code> opens an EEG browser with rejected
+sample intervals highlighted from <code class="docutils literal notranslate"><span class="pre">clean_sample_mask</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">show=False</span></code> when scripting diagnostics:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">vis_artifacts</span>
+
+<span class="n">diagnostics</span> <span class="o">=</span> <span class="n">vis_artifacts</span><span class="p">(</span><span class="n">clean_eeg</span><span class="p">,</span> <span class="n">EEG</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">diagnostics</span><span class="p">[</span><span class="s2">&quot;rejected_fraction&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="resample">
+<h2>Resample<a class="headerlink" href="#resample" title="Link to this heading">#</a></h2>
+<p>Resample after early cleaning/filtering when a lower sampling rate is
+appropriate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_resample</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_resample</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>GUI path: <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Change</span> <span class="pre">sampling</span> <span class="pre">rate</span></code>. Continuous data with boundary
+events is resampled by segment. Event latencies and the time vector are updated.
+A missing sample stays missing where the anti-aliasing filter reaches it,
+including the exact-zero delay pads in MATLAB’s resampler. Outputs no tap
+reaches stay finite.</p>
+</section>
+<section id="re-reference-and-interpolate">
+<h2>Re-Reference and Interpolate<a class="headerlink" href="#re-reference-and-interpolate" title="Link to this heading">#</a></h2>
+<p>Average reference:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_reref</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_reref</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="p">[],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Float32 average reference is summed in float64 and stored as float32. On the
+64-channel ds003061 sub-001 recording (194048 samples, peak 259369.28125 µV),
+EEGLAB’s single-precision product differs from that correctly rounded float32
+result by at most 0.15625 µV. See <a class="reference internal" href="eeglab_migration.html#eeglab-migration"><span class="std std-ref">EEGLAB Migration Notes</span></a>.</p>
+<p>Interpolate known bad channels after channel removal or rejection:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_interp</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_interp</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Re-reference</span> <span class="pre">the</span> <span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Interpolate</span> <span class="pre">electrodes</span></code>
+from the GUI.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bad_elec</span></code> integers are 1-based: channel 1 is the first channel. A <code class="docutils literal notranslate"><span class="pre">t_range</span></code>
+of <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end]</span></code> seconds is inclusive on <code class="docutils literal notranslate"><span class="pre">EEG.times</span></code>. An empty dialog time
+field interpolates the whole recording. A scripted range is honoured.
+Pinned EEGLAB <code class="docutils literal notranslate"><span class="pre">pop_interp.m</span></code> line 61 discards that fourth argument.</p>
+</section>
+<section id="run-ica-and-iclabel">
+<h2>Run ICA and ICLabel<a class="headerlink" href="#run-ica-and-iclabel" title="Link to this heading">#</a></h2>
+<p>Run ICA:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_runica</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_runica</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">icatype</span><span class="o">=</span><span class="s2">&quot;picard&quot;</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Label and review components. ICLabel runs on ONNX Runtime, which the <code class="docutils literal notranslate"><span class="pre">iclabel</span></code>
+extra installs (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span> <span class="pre">&quot;eegprep[iclabel]&quot;</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">eeg_icalabelstat</span><span class="p">,</span> <span class="n">pop_iclabel</span><span class="p">,</span> <span class="n">pop_viewprops</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_iclabel</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">eeg_icalabelstat</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figures</span> <span class="o">=</span> <span class="n">pop_viewprops</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">typecomp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">chanorcomp</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="ica_rejection.html#ica-rejection"><span class="std std-ref">ICA, ICLabel, Rejection, and Visual Diagnostics</span></a> before removing components.</p>
+</section>
+<section id="time-frequency-and-erp-images">
+<h2>Time-Frequency and ERP Images<a class="headerlink" href="#time-frequency-and-erp-images" title="Link to this heading">#</a></h2>
+<p>After epoching or component review, use EEGPrep’s standalone time-frequency
+wrappers for the common EEGLAB plotting workflows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_newcrossf</span><span class="p">,</span> <span class="n">pop_newtimef</span><span class="p">,</span> <span class="n">pop_spectopo</span>
+
+<span class="n">ersp</span><span class="p">,</span> <span class="n">com_timef</span> <span class="o">=</span> <span class="n">pop_newtimef</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">typeproc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">cross</span><span class="p">,</span> <span class="n">com_crossf</span> <span class="o">=</span> <span class="n">pop_newcrossf</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">typeproc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">num1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">num2</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">spectra</span><span class="p">,</span> <span class="n">com_spectopo</span> <span class="o">=</span> <span class="n">pop_spectopo</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">timerange</span><span class="o">=</span><span class="p">[],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pop_newtimef</span></code> plots one channel or component at a time. Set <code class="docutils literal notranslate"><span class="pre">typeproc=1</span></code> for
+a channel and <code class="docutils literal notranslate"><span class="pre">typeproc=0</span></code> for an ICA component; <code class="docutils literal notranslate"><span class="pre">num</span></code> is the 1-based channel
+or component index. <code class="docutils literal notranslate"><span class="pre">tlimits</span></code> is the epoch window in milliseconds. The sample
+window uses EEGLAB rounding and the decomposition uses those requested limits.
+<code class="docutils literal notranslate"><span class="pre">pop_newtimef</span></code> includes the end sample. <code class="docutils literal notranslate"><span class="pre">pop_newcrossf</span></code> includes it too;
+pinned <code class="docutils literal notranslate"><span class="pre">pop_newcrossf.m</span></code> line 189 drops that sample.
+<code class="docutils literal notranslate"><span class="pre">pop_newcrossf</span></code> without a frequency range stops at 50 Hz.
+<code class="docutils literal notranslate"><span class="pre">cycles</span></code> selects the decomposition: <code class="docutils literal notranslate"><span class="pre">[0]</span></code> uses a short-time FFT, while <code class="docutils literal notranslate"><span class="pre">[n]</span></code> (optionally
+<code class="docutils literal notranslate"><span class="pre">[n</span> <span class="pre">factor]</span></code>) uses an <code class="docutils literal notranslate"><span class="pre">n</span></code>-cycle Morlet wavelet that narrows toward higher
+frequencies. Called with no index, <code class="docutils literal notranslate"><span class="pre">pop_newtimef</span></code> opens a dialog to collect
+these values; the <code class="docutils literal notranslate"><span class="pre">Plot</span></code> menu exposes the same dialog under <em>Channel
+time-frequency</em> and <em>Component time-frequency</em>.</p>
+<section id="reading-the-figure">
+<h3>Reading the figure<a class="headerlink" href="#reading-the-figure" title="Link to this heading">#</a></h3>
+<p>The figure stacks two images that share a time axis:</p>
+<ul class="simple">
+<li><p><strong>ERSP</strong> (top) – event-related spectral perturbation, the trial-averaged power
+change from the baseline window, in dB.</p></li>
+<li><p><strong>ITC</strong> (bottom) – inter-trial coherence, from 0 (phase varies across trials)
+to 1 (perfect phase locking).</p></li>
+</ul>
+<p>Each image carries marginal panels: a rotated plot to its left (the baseline
+power spectrum beside ERSP; the frequency-averaged coherence beside ITC) and a
+horizontal plot below it (the ERSP minimum/maximum envelope; the ERP trace). A
+dashed line marks time zero, colorbars sit on the right, and – when channel
+locations are available – a scalp-map inset in the upper left shows the
+channel’s head position or the component’s interpolated map, captioned with the
+channel label or <code class="docutils literal notranslate"><span class="pre">IC</span> <span class="pre">n</span></code>.</p>
+</section>
+<section id="baseline-and-significance">
+<h3>Baseline and significance<a class="headerlink" href="#baseline-and-significance" title="Link to this heading">#</a></h3>
+<p>Pass a <code class="docutils literal notranslate"><span class="pre">baseline</span></code> window in milliseconds to normalize power, and an <code class="docutils literal notranslate"><span class="pre">alpha</span></code>
+to test each time-frequency point against a bootstrap null drawn from the
+baseline:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">pop_newtimef</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+                      <span class="n">baseline</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Non-significant points are drawn at the colormap’s green midpoint so the
+surviving effects stand out; add <code class="docutils literal notranslate"><span class="pre">mcorrect=&quot;fdr&quot;</span></code> to control the false
+discovery rate across the image. Because this is a permutation test, roughly
+<code class="docutils literal notranslate"><span class="pre">alpha</span></code> of the effect-free baseline points survive by chance – expected
+scatter, not a real effect.</p>
+</section>
+<section id="display-options">
+<h3>Display options<a class="headerlink" href="#display-options" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pcontour=&quot;on&quot;</span></code> keeps every point at its measured value and outlines the
+significant regions with a contour instead of masking them.</p></li>
+<li><p>The ITC image is colored by the sign of the coherence phase by default; pass
+<code class="docutils literal notranslate"><span class="pre">plotphase=&quot;off&quot;</span></code> for magnitude only, or <code class="docutils literal notranslate"><span class="pre">plotphaseonly=&quot;on&quot;</span></code> to show the
+phase angle in degrees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">erspmax</span></code> sets a symmetric ERSP color scale (<code class="docutils literal notranslate"><span class="pre">[-erspmax,</span> <span class="pre">erspmax]</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">itcmax</span></code> the ITC image maximum; leave them unset to auto-scale.</p></li>
+</ul>
+<p>Two-condition comparisons (contrasting two datasets in a single figure) are not
+yet part of the standalone wrapper.</p>
+<p>Legacy <code class="docutils literal notranslate"><span class="pre">pop_timef</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_crossf</span></code> calls route through the standalone
+<code class="docutils literal notranslate"><span class="pre">pop_newtimef</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_newcrossf</span></code> implementations.
+ERP-image workflows use <code class="docutils literal notranslate"><span class="pre">pop_erpimage</span></code> for channel or component images of epoched data
+(see <a class="reference internal" href="#epoch-and-baseline">Epoch and Baseline</a> below), with EEGLAB’s arguments:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_erpimage</span>
+
+<span class="c1"># Channel Cz of epoched data, sorted by reaction-time latency, smoothed over 10 trials.</span>
+<span class="n">result</span><span class="p">,</span> <span class="n">com</span> <span class="o">=</span> <span class="n">pop_erpimage</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Cz&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;rt&quot;</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;latency&quot;</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pop_erpimage</span></code> draws the ERP trace, a colorbar and a scalp map by default,
+and accepts every <a class="reference internal" href="../api/generated/eegprep.erpimage.html#eegprep.erpimage" title="eegprep.erpimage"><code class="xref py py-func docutils literal notranslate"><span class="pre">erpimage()</span></code></a> option, such as phase sorting or inter-trial coherence.
+See <a class="reference internal" href="gui_tutorials.html#gui-tutorials"><span class="std std-ref">GUI Tutorials</span></a> for the dialog.</p>
+<p>GUI paths live under the <code class="docutils literal notranslate"><span class="pre">Plot</span></code> menu when a dataset is loaded. EEGPrep
+returns replayable Python history commands for these wrappers.</p>
+</section>
+</section>
+<section id="epoch-and-baseline">
+<h2>Epoch and Baseline<a class="headerlink" href="#epoch-and-baseline" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pop_epoch</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_rmbase</span></code> for ERP-style workflows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_epoch</span><span class="p">,</span> <span class="n">pop_rmbase</span>
+
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com_epoch</span> <span class="o">=</span> <span class="n">pop_epoch</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;square&quot;</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">EEG</span><span class="p">,</span> <span class="n">com_base</span> <span class="o">=</span> <span class="n">pop_rmbase</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">200</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>GUI paths: <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Extract</span> <span class="pre">epochs</span></code> and <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Remove</span> <span class="pre">epoch</span> <span class="pre">baseline</span></code>.</p>
+</section>
+<section id="save">
+<h2>Save<a class="headerlink" href="#save" title="Link to this heading">#</a></h2>
+<p>Save reviewed datasets with <code class="docutils literal notranslate"><span class="pre">pop_saveset</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_saveset</span>
+
+<span class="n">pop_saveset</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;sample_data&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;eeglab_data_preprocessed.set&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For large datasets, review <a class="reference internal" href="storage.html#large-dataset-storage"><span class="std std-ref">Large-Dataset Storage</span></a> before deciding whether to keep data
+in memory, memory-map sidecar files, or retrieve offloaded datasets.</p>
+</section>
+<section id="quality-control-checklist">
+<h2>Quality Control Checklist<a class="headerlink" href="#quality-control-checklist" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">EEG[&quot;data&quot;].shape</span></code> after each major transform.</p></li>
+<li><p>Inspect events after filtering/resampling and before epoching.</p></li>
+<li><p>Review rejected channels/windows visually before final removal.</p></li>
+<li><p>Inspect ICLabel probabilities, scalp maps, spectra, and activity before
+removing components.</p></li>
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">LASTCOM</span></code> and <code class="docutils literal notranslate"><span class="pre">ALLCOM</span></code> from GUI/console runs so the workflow can be
+replayed in scripts.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mne_integration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">MNE-Python Integration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ica_rejection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ICA, ICLabel, Rejection, and Visual Diagnostics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-order">Recommended Order</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-from-sample-data">Start From Sample Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#select-data-and-channels">Select Data and Channels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filter">Filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clean-continuous-data">Clean Continuous Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-rates">Sampling Rates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#riemannian-asr-notes">Riemannian ASR Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-and-reapply-the-asr-state">Save and Reapply the ASR State</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-rejected-segments">Review Rejected Segments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resample">Resample</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#re-reference-and-interpolate">Re-Reference and Interpolate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-ica-and-iclabel">Run ICA and ICLabel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-frequency-and-erp-images">Time-Frequency and ERP Images</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-figure">Reading the figure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-and-significance">Baseline and significance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#display-options">Display options</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#epoch-and-baseline">Epoch and Baseline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save">Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quality-control-checklist">Quality Control Checklist</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, EEGPrep contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

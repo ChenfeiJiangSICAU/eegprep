@@ -1,0 +1,9 @@
+﻿CatalogValidationIssue
+======================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: CatalogValidationIssue
+   :members:
+   :inherited-members:
+   :show-inheritance:

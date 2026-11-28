@@ -1,0 +1,1487 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>EEGLAB Migration Notes &#8212; EEGPrep manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92c3505e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/eeglab_migration';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/logo.jpg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GUI and Console Together" href="gui_console_session.html" />
+    <link rel="prev" title="Glossary" href="glossary.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the EEGPrep manual..."
+         aria-label="Search the EEGPrep manual..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">eegprep</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">Concepts Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contracts.html">EEG and Session Contracts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">EEGLAB Migration Notes</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gui_console_session.html">GUI and Console Together</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_tutorials.html">GUI Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interactive_console.html">Interactive Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent_cli.html">Agent-Friendly EEGPrep CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripting_workflows.html">Scripting Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mne_integration.html">MNE-Python Integration</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="preprocessing_pipeline.html">Preprocessing Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ica_rejection.html">ICA, ICLabel, Rejection, and Visual Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eegbrowser.html">EEGBrowser Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bids_workflow.html">BIDS Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage.html">Large-Dataset Storage</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="study_workflows.html">STUDY Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Bundled Plugins and Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">External Extensions</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="extension_curation.html">Extension Curation and Catalog Policy</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gui_help_menus.html">GUI and Help Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visual_parity.html">Visual Parity Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced_topics.html">Advanced Topics</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">EEGLAB Migration Notes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="eeglab-migration-notes">
+<span id="eeglab-migration"></span><h1>EEGLAB Migration Notes<a class="headerlink" href="#eeglab-migration-notes" title="Link to this heading">#</a></h1>
+<p>EEGPrep is a Python port, not a MATLAB compatibility layer. Use these notes
+when translating EEGLAB habits into EEGPrep scripts and GUI workflows.</p>
+<section id="what-carries-over">
+<h2>What Carries Over<a class="headerlink" href="#what-carries-over" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>EEGLAB habit</p></th>
+<th class="head"><p>EEGPrep equivalent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pop_loadset</span></code>, <code class="docutils literal notranslate"><span class="pre">pop_saveset</span></code>, <code class="docutils literal notranslate"><span class="pre">pop_resample</span></code>, <code class="docutils literal notranslate"><span class="pre">pop_epoch</span></code></p></td>
+<td><p>Same public names, Python arguments, and replayable command strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EEG</span></code>, <code class="docutils literal notranslate"><span class="pre">ALLEEG</span></code>, <code class="docutils literal notranslate"><span class="pre">CURRENTSET</span></code>, <code class="docutils literal notranslate"><span class="pre">LASTCOM</span></code>, <code class="docutils literal notranslate"><span class="pre">ALLCOM</span></code></p></td>
+<td><p>Same workspace names inside <code class="docutils literal notranslate"><span class="pre">eegprep-console</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>GUI menu action then command history</p></td>
+<td><p>GUI actions update <code class="docutils literal notranslate"><span class="pre">LASTCOM</span></code> and <code class="docutils literal notranslate"><span class="pre">ALLCOM</span></code> in the shared session.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chanlocs</span></code>, <code class="docutils literal notranslate"><span class="pre">event</span></code>, <code class="docutils literal notranslate"><span class="pre">urevent</span></code>, <code class="docutils literal notranslate"><span class="pre">epoch</span></code>, ICA fields</p></td>
+<td><p>Same dictionary field names.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bundled plugins</p></td>
+<td><p>clean_rawdata, FIRFilt, ICLabel, DIPFIT, and EEG-BIDS are in-package
+Python ports or explicit standalone boundaries.</p></td>
+</tr>
+<tr class="row-odd"><td><p>STUDY</p></td>
+<td><p>Implemented as EEGPrep-owned dictionaries and JSON-safe measure caches.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-changes">
+<h2>What Changes<a class="headerlink" href="#what-changes" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pop_select</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_selectevent</span></code> preserve the input data precision.
+Selecting imported BDF data in float64 does not round it to float32. Embedded
+<code class="docutils literal notranslate"><span class="pre">.set</span></code> save precision is a separate serialization policy; two-file <code class="docutils literal notranslate"><span class="pre">.fdt</span></code>
+storage uses float32. Release-readiness F50’s embedded-save policy is assigned
+to stream S1, outside the selection fixes.</p>
+<p>Event selection accepts numeric codes and their textual spelling, such as
+<code class="docutils literal notranslate"><span class="pre">255</span></code> and <code class="docutils literal notranslate"><span class="pre">'255'</span></code>. For a dataset with numeric event types, its history
+records numeric criteria, avoiding EEGLAB’s silent mismatch with a string cell
+selector. Numeric-looking string event types remain strings. When cropping
+introduces a text <code class="docutils literal notranslate"><span class="pre">boundary</span></code> event, event consistency can convert all types
+to strings, as in EEGLAB.</p>
+<p>Epoch cropping with <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> follows <code class="docutils literal notranslate"><span class="pre">epoch.m</span></code>: the last sample is
+<code class="docutils literal notranslate"><span class="pre">round(tmax*srate</span> <span class="pre">-</span> <span class="pre">1)</span></code> with MATLAB half-away-from-zero rounding, and an
+event is kept when its latency is inside that half-open window. For the
+tutorial <code class="docutils literal notranslate"><span class="pre">eeglab_data_epochs_ica.set</span></code>, epochs <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">3,</span> <span class="pre">5,</span> <span class="pre">7,</span> <span class="pre">9]</span></code> and time
+<code class="docutils literal notranslate"><span class="pre">[-0.5,</span> <span class="pre">0.5]</span></code> keep 128 points, 8 events, <code class="docutils literal notranslate"><span class="pre">xmin=-0.5</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">xmax=0.4921875</span></code>. A time range that does not overlap the data raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> and leaves the caller’s dataset unchanged.
+EEGLAB clips that range and continues. A range that only partly overlaps is
+still clipped to the data. A <code class="docutils literal notranslate"><span class="pre">point</span></code> or <code class="docutils literal notranslate"><span class="pre">samples</span></code> range includes both
+named samples. <code class="docutils literal notranslate"><span class="pre">pop_fileio</span></code> samples <code class="docutils literal notranslate"><span class="pre">1:384</span></code> on the tutorial epochs file
+therefore keeps all 384 points. Passing those same points through <code class="docutils literal notranslate"><span class="pre">epoch.m</span></code>
+would drop the last one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_runica</span></code> lists Extended Infomax, Robust Extended Infomax, AMICA, Infomax
+picard, FastICA picard, SOBI, and Jade. binica is not in that list. The SOBI
+and Jade options boxes start empty. An empty SOBI run records
+<code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_runica(EEG,</span> <span class="pre">'icatype',</span> <span class="pre">'sobi');</span></code>, which EEGLAB can replay.
+Typed counts are stored as <code class="docutils literal notranslate"><span class="pre">'options',</span> <span class="pre">{n</span> <span class="pre">p}</span></code>. Named SOBI text such as
+<code class="docutils literal notranslate"><span class="pre">'p',</span> <span class="pre">100</span></code> and the list <code class="docutils literal notranslate"><span class="pre">['p',</span> <span class="pre">100]</span></code> are rejected. Pass <code class="docutils literal notranslate"><span class="pre">{32</span> <span class="pre">100}</span></code> or
+<code class="docutils literal notranslate"><span class="pre">p=100</span></code>. EEGLAB runs <code class="docutils literal notranslate"><span class="pre">{'p',</span> <span class="pre">100}</span></code> because <code class="docutils literal notranslate"><span class="pre">sobi.m</span></code> never reads <code class="docutils literal notranslate"><span class="pre">n</span></code>,
+so the string is ignored and <code class="docutils literal notranslate"><span class="pre">100</span></code> is the lag count. EEGPrep does not copy
+that quirk.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_mergeset</span></code> prefills the first two loaded dataset indices. EEGLAB
+prefills <code class="docutils literal notranslate"><span class="pre">1</span></code>. The merged data, ICA, and history are unchanged.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_editeventvals</span></code> shows numbers with five significant digits and jumps to
+the last event when the typed event number, including 999, is past the end.
+Field buttons show the field name; clicking one shows the description. Delete,
+insert, and append edit the event list. Sort stays a command-line action and
+keeps the other edits. EEGLAB’s sort-from-the-GUI path discards the edits.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_selectcomps</span></code> asks which components to plot, then opens a scalp map and a
+button for each one, 35 per window. Clicking a button opens <code class="docutils literal notranslate"><span class="pre">pop_prop</span></code> with
+ACCEPT/REJECT on that window. OK stores <code class="docutils literal notranslate"><span class="pre">EEG.reject.gcompreject</span></code>; Cancel
+discards the toggles. The button label is <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">thresholds</span></code>. EEGLAB spells that
+button <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">threhsolds</span></code>. Both that button and <code class="docutils literal notranslate"><span class="pre">See</span> <span class="pre">comp.</span> <span class="pre">stats</span></code> stay
+disabled until <code class="docutils literal notranslate"><span class="pre">pop_icathresh</span></code> and <code class="docutils literal notranslate"><span class="pre">EEG.stats.compenta</span></code> exist.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_firpmord</span></code> follows MATLAB <code class="docutils literal notranslate"><span class="pre">firpmord</span></code>: relative deviations, the Herrmann
+length, <code class="docutils literal notranslate"><span class="pre">ceil(L)</span> <span class="pre">-</span> <span class="pre">1</span></code>, and one extra tap when the last band passes and that
+order is odd. The <code class="docutils literal notranslate"><span class="pre">pop_firpm</span></code> Estimate button then rounds the order up to an
+even number.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_dipfit_settings</span></code> keeps a channel-file keyword transform when one
+matches. Otherwise it fills the montage warp from <code class="docutils literal notranslate"><span class="pre">coregister(...,</span> <span class="pre">warp='auto')</span></code>
+instead of the unscaled <code class="docutils literal notranslate"><span class="pre">standard_1005</span></code> matrix. Co-register and the channel
+omit button are enabled. Ok is refused while the matrix is empty unless No
+Co-Reg is checked. EEGLAB leaves an unmatched matrix blank and waits for
+Co-register. <code class="docutils literal notranslate"><span class="pre">coord_transform</span></code> <code class="docutils literal notranslate"><span class="pre">warpfiducials</span></code> and <code class="docutils literal notranslate"><span class="pre">alignfiducials</span></code> warp
+nasion, LPA, and RPA. Creating a head model from an MRI and eLORETA stay
+disabled in the menu: FieldTrip MRI segmentation and <code class="docutils literal notranslate"><span class="pre">ft_sourceanalysis</span></code>
+eLORETA are not available, and a partial solver would not match EEGLAB.
+Direct calls still raise <code class="docutils literal notranslate"><span class="pre">DIPFITUnavailableError</span></code> with the same reason.
+Dipole plots draw the packaged avg152t1 volume for spherical BESA models and
+the packaged standard_mri volume for MNI models. Slice extents use the voxel
+size, so a 2 mm avg152t1 voxel stays 2 mm in the image. A custom MRI is
+refused. Fine-fit Plot map titles the figure <code class="docutils literal notranslate"><span class="pre">IC</span> <span class="pre">n</span></code>. OK stores the dipole on
+screen, including a flipped moment, and records those coordinates so history
+replays them without another fit. Plot dipole
+draws only the dipoles whose fit checkbox is selected. EEGLAB draws a second
+dipole whenever its position is nonzero, including when that checkbox is clear.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pop_selectevent</span></code> emits a warning when no events match the selection, with
+instructions to check type names/codes and field ranges. Continuous data can
+still be returned with no events (or only retained boundary events). EEGLAB
+can return this empty selection silently; EEGPrep deliberately reports it.</p>
+<p>The data and ICA rejection menus calculate marks, open scrolling data for
+inspection, and retain the calculation commands when you choose <strong>Close (keep
+marks)</strong>. The probability and kurtosis <strong>PLOT</strong> buttons calculate marks and open
+the same scrolling rejection browser as <strong>Scroll Data</strong> or <strong>Scroll Acts.</strong>,
+where you can inspect and change epoch marks interactively. EEGLAB’s <strong>PLOT</strong>
+opens the interactive <code class="docutils literal notranslate"><span class="pre">rejstatepoch</span></code> viewer, which has not been ported to
+EEGPrep. Edit thresholds in the rejection menu and calculate again to change
+the limits. Cancelling the menu discards its changes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Migration rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arrays</p></td>
+<td><p>Use Python/NumPy zero-based indexing when slicing data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>User-facing selectors</p></td>
+<td><p>Keep channel, component, dataset, and epoch numbers one-based in GUI
+dialogs and command strings unless a function documents otherwise.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pop_select</span></code> channel arguments</p></td>
+<td><p>Python <code class="docutils literal notranslate"><span class="pre">channel</span></code>, <code class="docutils literal notranslate"><span class="pre">nochannel</span></code>, and <code class="docutils literal notranslate"><span class="pre">rmchannel</span></code> use zero-based
+indices from <code class="docutils literal notranslate"><span class="pre">0</span></code> through <code class="docutils literal notranslate"><span class="pre">EEG['nbchan']</span> <span class="pre">-</span> <span class="pre">1</span></code>. Subtract 1 from
+EEGLAB channel numbers before passing them to Python, or use labels
+such as <code class="docutils literal notranslate"><span class="pre">channel=['Cz',</span> <span class="pre">'Pz']</span></code>. The GUI uses one-based numbers
+from <code class="docutils literal notranslate"><span class="pre">1</span></code> through <code class="docutils literal notranslate"><span class="pre">EEG['nbchan']</span></code>. After cropping channels, use
+the current dataset’s channel count. Python range errors report
+the invalid indices, current count, and both valid ranges. GUI
+errors preserve the entered channel numbers and give the valid
+one-based range.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Globals</p></td>
+<td><p>EEGPrep functions take explicit inputs. The shared console namespace is
+session state, not a hidden global dependency.</p></td>
+</tr>
+<tr class="row-even"><td><p>Runtime EEGLAB checkout</p></td>
+<td><p>Installed EEGPrep does not read from <code class="docutils literal notranslate"><span class="pre">src/eegprep/eeglab</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional toolboxes</p></td>
+<td><p>MATLAB-only LIMO, FieldTrip STUDY source statistics, MRI BEM creation,
+AFNI atlas clipping, and unavailable ICLabel network artifacts fail
+clearly instead of being faked.</p></td>
+</tr>
+<tr class="row-even"><td><p>DIPFIT MNI model</p></td>
+<td><p>The default head model is the packaged dipoli boundary-element volume
+from DIPFIT <code class="docutils literal notranslate"><span class="pre">standard_vol.mat</span></code>. Grid search uses EEGLAB’s
+<code class="docutils literal notranslate"><span class="pre">linspace(-85,85,24)</span></code> and <code class="docutils literal notranslate"><span class="pre">linspace(0,85,12)</span></code> points that fall
+inside the brain mesh. Nonlinear refinement follows FieldTrip’s
+<code class="docutils literal notranslate"><span class="pre">fminunc</span></code> settings: <code class="docutils literal notranslate"><span class="pre">TypicalX</span></code> of 10 mm, so the forward difference
+is <code class="docutils literal notranslate"><span class="pre">sqrt(eps)*sign'(x)*max(|x|,</span> <span class="pre">10)</span></code>, a scaled BFGS inverse Hessian,
+and a cubic Wolfe line search. The bracket end <code class="docutils literal notranslate"><span class="pre">a</span></code> is the last step
+that met sufficient decrease. Sectioning keeps a trial at least 10%
+of the interval from <code class="docutils literal notranslate"><span class="pre">a</span></code> and 50% from the other end.
+Relative TolFun is <code class="docutils literal notranslate"><span class="pre">1e-9</span></code> and TolX is <code class="docutils literal notranslate"><span class="pre">1e-6</span></code>. <code class="docutils literal notranslate"><span class="pre">MaxFunEvals</span></code> is
+<code class="docutils literal notranslate"><span class="pre">2*MaxIter*n</span></code> (6000 for one dipole at the default 1000 iterations).
+Component 3 of the MNI fit
+matches EEGLAB and remains inside the brain mesh. Nonlinear
+positions are unconstrained by default, as in FieldTrip. EEGLAB’s settings
+dialog switches a channel file whose name contains
+<code class="docutils literal notranslate"><span class="pre">standard-10-5-cap385</span></code> to the BESA sphere. EEGPrep keeps the MNI
+model and applies that file’s cap385-to-MNI coregistration. A channel
+file that matches no keyword keeps the template transform. An empty
+transform is left unchanged and a fit logs a warning, because those
+electrodes are not rotated into the head model.
+<code class="docutils literal notranslate"><span class="pre">standardBESA</span></code> uses the four-shell leadfield (radii 71, 72, 79, and
+85 mm; conductivities 0.33, 1, 0.0042, and 0.33). A custom
+head-model file is a boundary-element volume when it contains
+<code class="docutils literal notranslate"><span class="pre">bnd</span></code>, <code class="docutils literal notranslate"><span class="pre">mat</span></code>, and <code class="docutils literal notranslate"><span class="pre">cond</span></code> with type dipoli, bemcp, or openmeeg.
+OpenMEEG is recognized and rejected. Any other head-model file raises
+instead of falling back to the sphere. Creating a bemcp or dipoli
+system matrix from an MRI, and eLORETA, stay unsupported.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scripts</p></td>
+<td><p>Assign return values explicitly outside <code class="docutils literal notranslate"><span class="pre">eegprep-console</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="command-translation-examples">
+<h2>Command Translation Examples<a class="headerlink" href="#command-translation-examples" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Migration intent</p></th>
+<th class="head"><p>EEGPrep Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Load a dataset</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_loadset(&quot;sample_data/eeglab_data.set&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Filter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_eegfiltnew(EEG,</span> <span class="pre">locutoff=1,</span> <span class="pre">hicutoff=40,</span> <span class="pre">plotfreqz=False)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Resample</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_resample(EEG,</span> <span class="pre">64)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Average reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_reref(EEG,</span> <span class="pre">[])</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Epoch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_epoch(EEG,</span> <span class="pre">[&quot;square&quot;],</span> <span class="pre">[-1,</span> <span class="pre">2])</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Run ICA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_runica(EEG,</span> <span class="pre">icatype=&quot;picard&quot;,</span> <span class="pre">gui=False)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Classify ICs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span> <span class="pre">pop_iclabel(EEG,</span> <span class="pre">&quot;default&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Create a STUDY</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STUDY,</span> <span class="pre">ALLEEG,</span> <span class="pre">com</span> <span class="pre">=</span> <span class="pre">pop_study(None,</span> <span class="pre">ALLEEG,</span> <span class="pre">name=&quot;My</span> <span class="pre">study&quot;,</span> <span class="pre">return_com=True)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="history-replay">
+<h2>History Replay<a class="headerlink" href="#history-replay" title="Link to this heading">#</a></h2>
+<p>In MATLAB EEGLAB, menu commands appear in the MATLAB command window. In
+EEGPrep, use <code class="docutils literal notranslate"><span class="pre">LASTCOM</span></code> and <code class="docutils literal notranslate"><span class="pre">ALLCOM</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">EEG</span><span class="p">,</span> <span class="n">LASTCOM</span> <span class="o">=</span> <span class="n">pop_resample</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">return_com</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ALLCOM</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">LASTCOM</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Inside <code class="docutils literal notranslate"><span class="pre">eegprep-console</span></code>, a bare call can update the current dataset:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pop_resample</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In normal Python, assign the return value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">EEG</span> <span class="o">=</span> <span class="n">pop_resample</span><span class="p">(</span><span class="n">EEG</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="indexing-boundaries">
+<h2>Indexing Boundaries<a class="headerlink" href="#indexing-boundaries" title="Link to this heading">#</a></h2>
+<p>EEGPrep intentionally keeps both conventions visible:</p>
+<ul class="simple">
+<li><p>Python arrays are zero-based: <code class="docutils literal notranslate"><span class="pre">EEG[&quot;data&quot;][0,</span> <span class="pre">:]</span></code> is the first channel.</p></li>
+<li><p>GUI channel/component/dataset selectors are one-based.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">abspeak</span></code>, <code class="docutils literal notranslate"><span class="pre">matcorr</span></code>, <code class="docutils literal notranslate"><span class="pre">mapcorr</span></code>, <code class="docutils literal notranslate"><span class="pre">matperm</span></code>, <code class="docutils literal notranslate"><span class="pre">hungarian</span></code>,
+<code class="docutils literal notranslate"><span class="pre">getchanlist</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, and <code class="docutils literal notranslate"><span class="pre">eeg_amplitudearea</span></code> use 1-based indices,
+including <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>’s dimension. Subtract 1 before indexing a NumPy array.</p></li>
+<li><p>Event <code class="docutils literal notranslate"><span class="pre">latency</span></code> fields are sample positions in the EEGLAB-facing event
+model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">icachansind</span></code> is normalized after loading so internal indexing is
+consistent, then converted back when saving.</p></li>
+</ul>
+</section>
+<section id="matlab-structure-transport">
+<h2>MATLAB Structure Transport<a class="headerlink" href="#matlab-structure-transport" title="Link to this heading">#</a></h2>
+<p>When passing lists of dictionaries through the MATLAB bridge, numeric and text
+values in the same field retain their individual types regardless of record
+order. For example, <code class="docutils literal notranslate"><span class="pre">42.0</span></code> remains a MATLAB double when another record holds
+<code class="docutils literal notranslate"><span class="pre">&quot;boundary&quot;</span></code>; it does not become <code class="docutils literal notranslate"><span class="pre">&quot;42.0&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">eeg_checkset</span></code> then converts
+that mix with the same rules as <code class="docutils literal notranslate"><span class="pre">num2str</span></code> (<code class="docutils literal notranslate"><span class="pre">eeg_checkset.m</span></code> lines
+1235-1242): <code class="docutils literal notranslate"><span class="pre">65.0</span></code> next to <code class="docutils literal notranslate"><span class="pre">boundary</span></code> becomes <code class="docutils literal notranslate"><span class="pre">'65'</span></code>. A list that is
+entirely numeric stays numeric.</p>
+</section>
+<section id="known-differences-from-eeglab">
+<h2>Known Differences from EEGLAB<a class="headerlink" href="#known-differences-from-eeglab" title="Link to this heading">#</a></h2>
+<p>These are intentional. EEGPrep does not reproduce the EEGLAB result.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>What EEGPrep does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Empty <code class="docutils literal notranslate"><span class="pre">etc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eeg_checkset</span></code> stores a missing or empty <code class="docutils literal notranslate"><span class="pre">etc</span></code> as <code class="docutils literal notranslate"><span class="pre">{}</span></code> and leaves
+<code class="docutils literal notranslate"><span class="pre">eeglabvers</span></code> unset. EEGLAB <code class="docutils literal notranslate"><span class="pre">eeg_emptyset.m</span></code> line 83 sets <code class="docutils literal notranslate"><span class="pre">etc</span></code> to
+<code class="docutils literal notranslate"><span class="pre">[]</span></code>. <code class="docutils literal notranslate"><span class="pre">eeg_checkset.m</span></code> lines 1297-1298 then assign
+<code class="docutils literal notranslate"><span class="pre">EEG.etc.eeglabvers</span></code>, and <code class="docutils literal notranslate"><span class="pre">eeg_checkset(eeg_emptyset)</span></code> on EEGLAB
+<code class="docutils literal notranslate"><span class="pre">d0963be9</span></code> returns a struct. That field records the EEGLAB release
+that last checked the dataset. EEGPrep has no EEGLAB release to record.
+A saved empty dictionary is an empty array, which EEGLAB stamps when it
+opens the file. An <code class="docutils literal notranslate"><span class="pre">eeglabvers</span></code> value already present is kept.
+<code class="docutils literal notranslate"><span class="pre">test_empty_etc_round_trip_is_a_dict</span></code> locks the empty dictionary.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channel-coordinate validation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_chanedit</span></code> rejects non-numeric or non-finite coordinates with
+an error naming the field; blank values remain allowed. EEGLAB pins
+<code class="docutils literal notranslate"><span class="pre">8ac485f6</span></code> and <code class="docutils literal notranslate"><span class="pre">d0963be9</span></code> share the same <code class="docutils literal notranslate"><span class="pre">pop_chanedit.m</span></code> logic
+and line ranges: <code class="docutils literal notranslate"><span class="pre">str2num</span></code> followed by <code class="docutils literal notranslate"><span class="pre">reformat</span></code>/<code class="docutils literal notranslate"><span class="pre">eval</span></code> without
+rejecting non-numeric text (lines 681-685 and 1119-1124).</p></td>
+</tr>
+<tr class="row-even"><td><p>Channel-coordinate transforms</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_chanedit</span></code> accepts only numeric assignments supported by its
+restricted syntax-tree parser, such as <code class="docutils literal notranslate"><span class="pre">X=-Y</span></code> or
+<code class="docutils literal notranslate"><span class="pre">TMP=X;</span> <span class="pre">X=-Y;</span> <span class="pre">Y=TMP</span></code>. Imports, attributes, function calls, and indexed
+assignments raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> without changing the input locations.
+Constants must be finite numbers; integer literals are limited to
+±2**53. Powers require literal exponents from -12 to 12, so <code class="docutils literal notranslate"><span class="pre">X=Y**2</span></code>
+works while power towers and variable exponents are rejected before
+evaluation. EEGLAB pins <code class="docutils literal notranslate"><span class="pre">8ac485f6</span></code> and <code class="docutils literal notranslate"><span class="pre">d0963be9</span></code> share unrestricted
+<code class="docutils literal notranslate"><span class="pre">eval</span></code> of the transform string, with the same logic and line ranges
+(<code class="docutils literal notranslate"><span class="pre">pop_chanedit.m</span></code> lines 599-643).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Channel-location count mismatch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_chanedit</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when the number of data-channel
+locations differs from the data’s channel count, leaving the input
+unchanged. Use <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> to remove data channels, or mark added
+reference locations as non-data channels. EEGLAB pins <code class="docutils literal notranslate"><span class="pre">8ac485f6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">d0963be9</span></code> share the same logic and line ranges: a count differing
+from the original <code class="docutils literal notranslate"><span class="pre">nbchan</span></code> causes edits to be ignored with a console
+warning (<code class="docutils literal notranslate"><span class="pre">pop_chanedit.m</span></code> lines 1095-1110); GUI <strong>Ok</strong> also warns about
+the mismatch (lines 485-492).</p></td>
+</tr>
+<tr class="row-even"><td><p>BIDS TSV bytes</p></td>
+<td><p>TSV sidecars are decoded as UTF-8, and a leading UTF-8 BOM is removed.
+A file that is not valid UTF-8 is decoded as Latin-1, so <code class="docutils literal notranslate"><span class="pre">0xB5</span></code> stays
+µ and <code class="docutils literal notranslate"><span class="pre">0x80</span></code> stays U+0080. On MATLAB R2025b with
+<code class="docutils literal notranslate"><span class="pre">DefaultCharacterSet</span></code> UTF-8, EEGLAB <code class="docutils literal notranslate"><span class="pre">loadtxt</span></code> maps both bytes to
+U+FFFD and leaves the BOM as U+FEFF on the first header. A Windows-1252
+MATLAB session maps <code class="docutils literal notranslate"><span class="pre">0x80</span></code> to the euro sign.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BIDS JSON bytes</p></td>
+<td><p>JSON sidecars must be UTF-8. A leading UTF-8 BOM is removed and the
+file is accepted. Bytes that are not UTF-8 raise
+<code class="docutils literal notranslate"><span class="pre">UnicodeDecodeError</span></code>. EEGLAB <code class="docutils literal notranslate"><span class="pre">bids_loadfile</span></code> reads a Latin-1 JSON
+file and replaces the undecodable byte, so the bytes for <code class="docutils literal notranslate"><span class="pre">café</span></code>
+become <code class="docutils literal notranslate"><span class="pre">caf</span></code> followed by U+FFFD. The same reader errors when the
+file starts with a UTF-8 BOM.</p></td>
+</tr>
+<tr class="row-even"><td><p>STUDY <code class="docutils literal notranslate"><span class="pre">pop_clust</span></code> algorithm <code class="docutils literal notranslate"><span class="pre">kmeans</span></code></p></td>
+<td><p>EEGLAB calls <code class="docutils literal notranslate"><span class="pre">kmeans(data,</span> <span class="pre">k,</span> <span class="pre">'replicates',</span> <span class="pre">10,</span> <span class="pre">'emptyaction',</span> <span class="pre">'drop')</span></code>.
+Cluster numbers follow MATLAB’s random stream and are not reproduced.
+EEGPrep uses a seeded NumPy initialization and Lloyd updates.</p></td>
+</tr>
+<tr class="row-odd"><td><p>STUDY clustering dialog</p></td>
+<td><p>EEGLAB’s dialog calls <code class="docutils literal notranslate"><span class="pre">kmeans_st(real(clustdata),</span> <span class="pre">clus_num,</span> <span class="pre">150)</span></code>
+with random restarts. The command-line path calls <code class="docutils literal notranslate"><span class="pre">kmeanscluster()</span></code>.
+EEGPrep’s dialog uses the <code class="docutils literal notranslate"><span class="pre">kmeanscluster</span></code> route.</p></td>
+</tr>
+<tr class="row-even"><td><p>ASR calibration on a short recording</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> still removes high-power calibration windows when
+<code class="docutils literal notranslate"><span class="pre">fit_eeg_distribution</span></code> does not return a positive scale. The scale is
+then the median and MAD of each channel’s window RMS. EEGLAB’s fit
+errors once only a few windows are available, and <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> then
+calibrates on every sample.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ASR on a very short recording</p></td>
+<td><p>With calibration reference selection off, two or three 0.5 s RMS
+windows make <code class="docutils literal notranslate"><span class="pre">round(n</span> <span class="pre">*</span> <span class="pre">width)</span></code> include 0. <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code>. <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> skips burst repair,
+keeps the sampling rate, and still runs window removal. EEGLAB’s
+calibration fit indexes that width (<code class="docutils literal notranslate"><span class="pre">asr_calibrate.m</span></code> lines
+392-395, the same index as <code class="docutils literal notranslate"><span class="pre">fit_eeg_distribution.m</span></code> lines 112-115).
+<code class="docutils literal notranslate"><span class="pre">clean_artifacts.m</span></code> lines 270-275 then <code class="docutils literal notranslate"><span class="pre">return</span></code>, which leaves the
+rounded sampling rate in place and skips window removal. The
+21-channel, 89-sample recording at 128 Hz has two windows, and eleven
+of those widths round to zero.</p></td>
+</tr>
+<tr class="row-even"><td><p>ASR reference selection leaving three RMS windows</p></td>
+<td><p>Automatic reference selection can leave three RMS windows.
+<code class="docutils literal notranslate"><span class="pre">asr_calibrate.m</span></code> lines 392-395 then index a zero fit width.
+<code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises <code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code>. <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> leave the post-channel samples unrepaired, keep
+the sampling rate, and still run the final window stage.
+<code class="docutils literal notranslate"><span class="pre">clean_artifacts.m</span></code> lines 270-275 <code class="docutils literal notranslate"><span class="pre">return</span></code> before the sampling-rate
+restore (line 311) and before window removal (line 318) (#651).</p></td>
+</tr>
+<tr class="row-odd"><td><p>All-zero channel after ASR</p></td>
+<td><p>EEGPrep returns exactly zero. MATLAB’s <code class="docutils literal notranslate"><span class="pre">sqrtm</span></code> leaves a roundoff
+residual on that channel (#643).</p></td>
+</tr>
+<tr class="row-even"><td><p>One-channel <code class="docutils literal notranslate"><span class="pre">clean_windows</span></code> sort</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clean_windows.m</span></code> line 115 calls <code class="docutils literal notranslate"><span class="pre">sort(wz)</span></code> with no dimension.
+One channel is one row, so MATLAB sorts that row across time and the
+fit then fails (#583). EEGPrep sorts across channels, so the loud
+window stays at its time index. When that selection is shorter than
+one 0.5 s RMS window, <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises <code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code>
+with the sample counts. A correct <code class="docutils literal notranslate"><span class="pre">sort(wz,</span> <span class="pre">1)</span></code> reaches that same
+short-reference error; MATLAB’s sort reaches the fit instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p>One ASR calibration window</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises <code class="docutils literal notranslate"><span class="pre">ASRCalibrationError</span></code> when fewer than two
+calibration RMS windows are available, and when the calibration is
+shorter than one window. The calibration is the reference
+<code class="docutils literal notranslate"><span class="pre">clean_windows</span></code> kept, so a longer recording is not substituted
+when that reference is shorter than one 0.5 s RMS window
+(<code class="docutils literal notranslate"><span class="pre">asr_calibrate.m</span></code> line 191). The error names the window count or the
+sample counts. EEGLAB’s <code class="docutils literal notranslate"><span class="pre">asr_calibrate</span></code> asks for different
+<code class="docutils literal notranslate"><span class="pre">BurstCriterionRefTolerances</span></code> (<code class="docutils literal notranslate"><span class="pre">asr_calibrate.m</span></code> lines 189-204).
+<code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> warns and skips the burst stage. A requested
+window-removal stage still runs. EEGLAB wraps the Euclidean
+<code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> call in <code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">catch</span></code> (<code class="docutils literal notranslate"><span class="pre">clean_artifacts.m</span></code> lines
+270-275) and <code class="docutils literal notranslate"><span class="pre">return</span></code> leaves before window removal (line 318) and
+before the rounded sampling rate is restored (line 311). Riemannian
+calibration raises the same error, and <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> skips
+that burst stage too. EEGLAB’s Riemannian call is outside the
+<code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">catch</span></code> (lines 267-268).</p></td>
+</tr>
+<tr class="row-even"><td><p>ASR at a low sampling rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> raises an error naming the sampling rate when the default
+spectral breakpoints are not monotonic. <code class="docutils literal notranslate"><span class="pre">pop_clean_rawdata</span></code> warns and
+leaves the recording unchanged. EEGLAB’s <code class="docutils literal notranslate"><span class="pre">clean_asr</span></code> reports that
+<code class="docutils literal notranslate"><span class="pre">yulewalk</span></code> was not found, and <code class="docutils literal notranslate"><span class="pre">clean_artifacts</span></code> prints that message
+and returns the recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p>NaNs during re-referencing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_reref</span></code> leaves a NaN on a channel only when that sample or the
+reference subtracted from it is NaN. EEGLAB multiplies by a reference
+matrix that contains explicit zeros, so <code class="docutils literal notranslate"><span class="pre">0*NaN</span></code> marks every channel
+at that time. A 12 by 36 crop at 64 Hz that keeps both reference
+channels, with one channel flat and a 4-sample NaN on a different
+non-reference channel, keeps those 4 NaNs. EEGLAB marks all 12
+channels (48 NaNs), so the masks differ at 44 samples. The flat
+channel does not create that gap. <code class="docutils literal notranslate"><span class="pre">test_pop_reref_keeps_a_nan_on_its_channel</span></code>
+and <code class="docutils literal notranslate"><span class="pre">test_pop_reref_keepref_on_keeps_a_four_sample_nan_on_its_channel</span></code>
+lock the EEGPrep result. The nightly comparison already treats this
+matrix spread as a match when the finite samples agree.</p></td>
+</tr>
+<tr class="row-even"><td><p>Float32 average reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_reref</span></code> and <code class="docutils literal notranslate"><span class="pre">reref</span></code> sum the reference in float64 and cast once
+back to float32. EEGLAB multiplies a single-precision reference matrix.
+On ds003061 sub-001 (64 channels, 194048 samples, peak 259369.28125 µV)
+that EEGLAB product differs from the correctly rounded float32 result
+by at most 0.15625 µV (RMS 0.004684294629 µV). An OpenBLAS Haswell
+single-precision product of the same recording differs from the EEGLAB
+result by 0.109375 µV (RMS 0.00235126327796 µV) and changes with the
+thread count. The correctly rounded float32 values are at most
+0.0078125 µV from the exact real average (RMS 0.000584188801266 µV).
+<code class="docutils literal notranslate"><span class="pre">test_average_reference_matches_matlab_on_64_channel_float32</span></code> compares
+EEGPrep with the exactly rounded float32 result at 1e-5 µV and checks
+that EEGPrep is at least as close to that result as EEGLAB.
+<code class="docutils literal notranslate"><span class="pre">test_float32_average_reference_matches_exact_rounding</span></code> locks the
+same rounding on a large-magnitude input whose float32 channel sum is
+not the real sum.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repeated <code class="docutils literal notranslate"><span class="pre">pop_select</span></code> trials</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">sorttrial='off'</span></code>, a repeated trial is kept at its first
+position. <code class="docutils literal notranslate"><span class="pre">trial=[5,</span> <span class="pre">4,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">5]</span></code> stays <code class="docutils literal notranslate"><span class="pre">[5,</span> <span class="pre">4,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">1]</span></code>.
+EEGLAB <code class="docutils literal notranslate"><span class="pre">pop_select.m</span></code> lines 282-286 call <code class="docutils literal notranslate"><span class="pre">unique_bc</span></code>
+(<code class="docutils literal notranslate"><span class="pre">unique(...,</span> <span class="pre">'legacy')</span></code>), which keeps the last copy, so the same
+input becomes <code class="docutils literal notranslate"><span class="pre">[4,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">5]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">test_sorttrial_off_keeps_the_first_copy_of_a_duplicate</span></code> locks the
+EEGPrep order.</p></td>
+</tr>
+<tr class="row-even"><td><p>Baseline across a boundary</p></td>
+<td><p>On continuous data with a boundary event, <code class="docutils literal notranslate"><span class="pre">pop_rmbase</span></code> subtracts
+each segment’s mean of the requested samples. When <code class="docutils literal notranslate"><span class="pre">pointrange</span></code>
+starts after sample 1, EEGLAB shifts the segment indices by that
+offset and removes the mean of the shifted span (<code class="docutils literal notranslate"><span class="pre">pop_rmbase.m</span></code>
+lines 183-196). EEGPrep writes only the listed baseline samples
+inside each original segment (<code class="docutils literal notranslate"><span class="pre">pop_rmbase.py</span></code> lines 230-231).
+<code class="docutils literal notranslate"><span class="pre">test_pop_rmbase_continuous_boundary_pointrange_can_span_boundary</span></code>
+locks the EEGPrep result. EEGLAB uses <code class="docutils literal notranslate"><span class="pre">nan_mean</span></code> and boundary
+segments only on continuous data whose first event type is text
+(<code class="docutils literal notranslate"><span class="pre">pop_rmbase.m</span></code> lines 176-198, <code class="docutils literal notranslate"><span class="pre">rmbase.m</span></code> lines 108-110).
+Otherwise (a numeric first type, no events, or epoched data) it uses
+plain <code class="docutils literal notranslate"><span class="pre">mean()</span></code> at <code class="docutils literal notranslate"><span class="pre">pop_rmbase.m</span></code> line 202, so one baseline NaN
+turns the channel NaN and boundaries are ignored. EEGPrep always
+ignores NaN and always respects boundaries.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BDF <code class="docutils literal notranslate"><span class="pre">bdfeventmode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> decodes modes 1-8 and 99. EEGLAB passes the mode to
+<code class="docutils literal notranslate"><span class="pre">sopen</span></code> as <code class="docutils literal notranslate"><span class="pre">BDF:[n]</span></code>. The <code class="docutils literal notranslate"><span class="pre">sopen</span></code> regexp matches <code class="docutils literal notranslate"><span class="pre">BDF:n</span></code> only,
+so the brackets are ignored and EEGLAB always decodes mode 4.</p></td>
+</tr>
+<tr class="row-even"><td><p>BDF <code class="docutils literal notranslate"><span class="pre">blockrange</span></code> event types</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> keeps each trigger code on the latency of its own edge
+when <code class="docutils literal notranslate"><span class="pre">blockrange</span></code> starts after an earlier event.
+<code class="docutils literal notranslate"><span class="pre">biosig2eeglabevent</span></code> writes the latency on <code class="docutils literal notranslate"><span class="pre">event(count)</span></code> and the
+type on <code class="docutils literal notranslate"><span class="pre">event(index)</span></code>. After events before the window are skipped,
+<code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">index</span></code> diverge, so a kept event receives another
+event’s type or an empty type that EEGLAB returns as NaN. The
+latencies match.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BDF window shorter than the channel count</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> keeps a short window channel-major. One second of
+<code class="docutils literal notranslate"><span class="pre">jo1_3.bdf</span></code> is 256 channels by 256 samples after <code class="docutils literal notranslate"><span class="pre">Status</span></code> is
+removed, at 256 Hz, from sample <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">*</span> <span class="pre">srate</span></code> inclusive through
+<code class="docutils literal notranslate"><span class="pre">stop</span> <span class="pre">*</span> <span class="pre">srate</span></code> exclusive. <code class="docutils literal notranslate"><span class="pre">biosig2eeglab.m</span></code> lines 72-74 transpose
+<code class="docutils literal notranslate"><span class="pre">sread</span></code> output only when <code class="docutils literal notranslate"><span class="pre">abs(dat.NS</span> <span class="pre">-</span> <span class="pre">size(DAT,1))</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>. <code class="docutils literal notranslate"><span class="pre">sopen</span></code>
+has already removed <code class="docutils literal notranslate"><span class="pre">Status</span></code>, so that window is 256 by 256 while
+<code class="docutils literal notranslate"><span class="pre">NS</span></code> is still 257. EEGLAB leaves the matrix sample-major: the
+returned data is the transpose, and <code class="docutils literal notranslate"><span class="pre">nbchan</span></code>, <code class="docutils literal notranslate"><span class="pre">pnts</span></code>, the rate,
+<code class="docutils literal notranslate"><span class="pre">xmin</span></code>, <code class="docutils literal notranslate"><span class="pre">xmax</span></code>, and the channel labels still match. The <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">4]</span></code>
+window keeps trigger 34 at sample 96. The <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> window has no
+events.</p></td>
+</tr>
+<tr class="row-even"><td><p>BDF trigger codes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> stores the integer Status code, including codes above
+255. With no <code class="docutils literal notranslate"><span class="pre">blockrange</span></code>, EEGLAB’s <code class="docutils literal notranslate"><span class="pre">importannot</span></code> (default on)
+maps codes above 255 through BioSig <code class="docutils literal notranslate"><span class="pre">eventcodes.txt</span></code>, so <code class="docutils literal notranslate"><span class="pre">0x105</span></code>
+becomes <code class="docutils literal notranslate"><span class="pre">artifact:Failing</span> <span class="pre">Electrode</span></code>. <code class="docutils literal notranslate"><span class="pre">eeg_checkset</span></code> then stores
+every event type as a string.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BioSemi Status channel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> removes <code class="docutils literal notranslate"><span class="pre">Status</span></code> only when <code class="docutils literal notranslate"><span class="pre">rmeventchan</span></code> is
+<code class="docutils literal notranslate"><span class="pre">on</span></code>. <code class="docutils literal notranslate"><span class="pre">rmeventchan=&quot;off&quot;</span></code> keeps the channel both when triggers are
+imported and when <code class="docutils literal notranslate"><span class="pre">importevent=&quot;off&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">importevent=&quot;off&quot;</span></code> leaves
+the events already stored by the file reader. EEGLAB’s <code class="docutils literal notranslate"><span class="pre">sopen</span></code>
+deletes the Status column from <code class="docutils literal notranslate"><span class="pre">ReRefMx</span></code> (<code class="docutils literal notranslate"><span class="pre">sopen.m</span></code> lines
+1037-1038) for every BDF file before the samples are read, so the
+returned data never contains <code class="docutils literal notranslate"><span class="pre">Status</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>BDF event modes 3 and 5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_biosig</span></code> keeps each trigger code on the rising or falling edge
+that produced it. <code class="docutils literal notranslate"><span class="pre">bdf2biosig_events.m</span></code> lines 88-89 and 104-105 build
+<code class="docutils literal notranslate"><span class="pre">POS</span></code> in time order and <code class="docutils literal notranslate"><span class="pre">TYP</span></code> as all rises followed by all falls,
+so those two arrays no longer correspond.</p></td>
+</tr>
+<tr class="row-odd"><td><p>EGI <code class="docutils literal notranslate"><span class="pre">epoc</span></code> pauses</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_readegi</span></code> renames every <code class="docutils literal notranslate"><span class="pre">epoc</span></code> event to <code class="docutils literal notranslate"><span class="pre">boundary</span></code> when no
+<code class="docutils literal notranslate"><span class="pre">tim0</span></code> event is present. EEGLAB’s <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">index</span> <span class="pre">=</span> <span class="pre">indepoc</span></code> walks a
+column vector once. A single pause is renamed. Two or more pauses make
+<code class="docutils literal notranslate"><span class="pre">EEG.event(index).type</span></code> fail, the surrounding <code class="docutils literal notranslate"><span class="pre">try</span></code> discards the
+error, and every pause stays <code class="docutils literal notranslate"><span class="pre">epoc</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>EGI <code class="docutils literal notranslate"><span class="pre">epoc</span></code> with <code class="docutils literal notranslate"><span class="pre">tim0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_readegi</span></code> reshapes a continuous recording when both codes are
+present, the sample count divides evenly by the number of <code class="docutils literal notranslate"><span class="pre">epoc</span></code>
+events plus one, and the <code class="docutils literal notranslate"><span class="pre">epoc</span></code> latencies are exactly <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">*</span> <span class="pre">pnts</span></code>
+for <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">..</span> <span class="pre">n</span></code>. That latency is the last sample of epoch <code class="docutils literal notranslate"><span class="pre">k</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">epoc</span></code> events are then removed; the pauses become the trial
+boundaries, and the other events stay. If the pauses are spaced
+differently, or the length does not divide, the recording stays
+continuous and every event stays. EEGLAB deletes <code class="docutils literal notranslate"><span class="pre">EEG.event(1)</span></code>
+with the channel-loop index and sets <code class="docutils literal notranslate"><span class="pre">trials</span></code> to that epoch count.
+<code class="docutils literal notranslate"><span class="pre">eeg_checkset</span></code> then sees two-dimensional data and sets <code class="docutils literal notranslate"><span class="pre">trials</span></code>
+back to 1, so the samples stay continuous and only the first event
+is removed. When the length does not divide evenly, EEGLAB leaves
+the events in place.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Epoched event sort</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eeg_checkset(...,</span> <span class="pre">'eventconsistency')</span></code> sorts by epoch, then by
+latency. EEGLAB asks <code class="docutils literal notranslate"><span class="pre">pop_editeventvals</span></code> to sort on epoch and then
+latency, but that function takes the epoch order from the unsorted
+events and applies it to the latency-sorted list. Events A (epoch 2,
+latency 75), B (1, 15), C (1, 5), D (3, 145) come out C, B, A, D here
+and B, A, C, D in EEGLAB. Events X (2, 85), Y (2, 72), Z (1, 8) come
+out Z, Y, X here and X, Z, Y in EEGLAB.</p></td>
+</tr>
+<tr class="row-even"><td><p>One-value <code class="docutils literal notranslate"><span class="pre">pop_epoch</span></code> <code class="docutils literal notranslate"><span class="pre">valuelim</span></code></p></td>
+<td><p>A single limit is a symmetric exclusive bound. <code class="docutils literal notranslate"><span class="pre">valuelim=[50]</span></code>
+keeps an epoch only when every sample is strictly inside (-50, 50).
+The value 50 itself is an outlier. With limits <code class="docutils literal notranslate"><span class="pre">[-0.5,</span> <span class="pre">-0.1]</span></code> at
+64 Hz that window is 26 samples, so two <code class="docutils literal notranslate"><span class="pre">rt</span></code> events whose samples
+are 10 are returned as shape <code class="docutils literal notranslate"><span class="pre">(29,</span> <span class="pre">26,</span> <span class="pre">2)</span></code>. A sample of 50 in one
+window drops that epoch, and samples of -60 drop both.
+<code class="docutils literal notranslate"><span class="pre">pop_epoch.m</span></code> lines 37-39 and <code class="docutils literal notranslate"><span class="pre">epoch.m</span></code> lines 19-21 describe
+this rule on pin <code class="docutils literal notranslate"><span class="pre">d0963be9</span></code>. <code class="docutils literal notranslate"><span class="pre">pop_epoch.m</span></code> line 224 passes a
+one-element limit through unchanged, and <code class="docutils literal notranslate"><span class="pre">epoch.m</span></code> lines 133-136
+read the second element only after the first comparison succeeds.
+A scalar 50 therefore rejects every epoch whose minimum is not
+above 50, which is why the same two windows come back empty.
+<code class="docutils literal notranslate"><span class="pre">test_single_valuelim_is_a_symmetric_bound</span></code> locks the EEGPrep
+result.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous rejection with <code class="docutils literal notranslate"><span class="pre">trials</span></code> 0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eeg_eegrej</span></code> sets <code class="docutils literal notranslate"><span class="pre">trials</span></code> from the data shape before checking
+events, so a stored 0 does not delete events past sample 1.
+<code class="docutils literal notranslate"><span class="pre">eeg_checkset.m</span></code> lines 440-449 remove latencies above
+<code class="docutils literal notranslate"><span class="pre">pnts*trials+1</span></code> while <code class="docutils literal notranslate"><span class="pre">trials</span></code> is still that stored value.
+Lines 821-826 then set <code class="docutils literal notranslate"><span class="pre">trials</span></code> from <code class="docutils literal notranslate"><span class="pre">size(data,3)</span></code>, which is 1
+for a continuous recording. EEGLAB has already dropped the events.
+Lines 792-827 perform that correction only while <code class="docutils literal notranslate"><span class="pre">EEG.data</span></code> is
+non-empty. Rejecting every sample leaves the array empty, so the
+stored 0 remains while the xmax snap at line 849 still runs.
+Continuous data is one trial (lines 49-50). <code class="docutils literal notranslate"><span class="pre">eeg_eegrej</span></code> reports
+<code class="docutils literal notranslate"><span class="pre">trials</span></code> 1 and <code class="docutils literal notranslate"><span class="pre">xmax</span> <span class="pre">=</span> <span class="pre">xmin</span> <span class="pre">-</span> <span class="pre">1/srate</span></code>, and it keeps the boundary
+at latency 0.5. A full rejection whose stored count is already 1
+stays 1 in EEGLAB as well. A continuous recording carries <code class="docutils literal notranslate"><span class="pre">trials</span></code> 1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Extended properties on the Plot menu</p></td>
+<td><p>EEGLAB <code class="docutils literal notranslate"><span class="pre">d0963be9</span></code> shows extended component properties under Tools &gt;
+Classify components using ICLabel. EEGPrep also lists View extended
+channel properties and View extended component properties on the Plot
+menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LORETA-KEY leadfield</p></td>
+<td><p>The LORETA-KEY choice builds a 20 mm grid inside a 75 mm radius. The
+leadfield uses the selected head model. FieldTrip’s LORETA-KEY atlas and eLORETA source
+analysis are not bundled. <code class="docutils literal notranslate"><span class="pre">pop_dipfit_loreta</span></code> asks for
+<code class="docutils literal notranslate"><span class="pre">pop_leadfield</span></code> when <code class="docutils literal notranslate"><span class="pre">EEG.dipfit.sourcemodel</span></code> is missing, then
+reports the missing FieldTrip backend.</p></td>
+</tr>
+<tr class="row-even"><td><p>DIPFIT history</p></td>
+<td><p>Settings, fitting, leadfield, and dipole-plot commands are stored as
+Python keywords so <code class="docutils literal notranslate"><span class="pre">eegprep-console</span></code> can replay them. EEGLAB stores
+the same calls as <code class="docutils literal notranslate"><span class="pre">'key',</span> <span class="pre">value</span></code> pairs. A <code class="docutils literal notranslate"><span class="pre">linspace</span></code> string entered
+for the coarse-fit grid is kept as that string.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIPFIT co-registration</p></td>
+<td><p>The Co-register button stays disabled. The FieldTrip coregistration
+window is not bundled. No Co-Reg. remains available for an empty
+transform.</p></td>
+</tr>
+<tr class="row-even"><td><p>Numeric boundary types</p></td>
+<td><p>Consecutive equal-latency boundaries are merged whether <code class="docutils literal notranslate"><span class="pre">type</span></code> is
+the string <code class="docutils literal notranslate"><span class="pre">boundary</span></code> or the number <code class="docutils literal notranslate"><span class="pre">-99</span></code> with
+<code class="docutils literal notranslate"><span class="pre">option_boundary99</span></code> on. EEGLAB skips that merge when the first
+event type is numeric, so two <code class="docutils literal notranslate"><span class="pre">-99</span></code> boundaries with durations 1
+and 2 stay separate. EEGPrep keeps one boundary whose duration is 3.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quoted channel-selection text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_chansel</span></code> keeps an empty quoted token as an empty label, and
+it removes leading and trailing braces. <code class="docutils literal notranslate"><span class="pre">'',</span> <span class="pre">Cz</span></code> selects an
+empty label and <code class="docutils literal notranslate"><span class="pre">Cz</span></code>. <code class="docutils literal notranslate"><span class="pre">{Cz,</span> <span class="pre">Fp1}</span></code> selects <code class="docutils literal notranslate"><span class="pre">Cz</span></code> and <code class="docutils literal notranslate"><span class="pre">Fp1</span></code>.
+EEGLAB <code class="docutils literal notranslate"><span class="pre">parsetxt</span></code> treats quotes, spaces, and commas as delimiters
+and drops empty pieces (<code class="docutils literal notranslate"><span class="pre">parsetxt.m</span></code>). That scan keeps <code class="docutils literal notranslate"><span class="pre">Cz</span></code>
+from <code class="docutils literal notranslate"><span class="pre">'',</span> <span class="pre">Cz</span></code>, and it keeps <code class="docutils literal notranslate"><span class="pre">{Cz</span></code> and <code class="docutils literal notranslate"><span class="pre">Fp1}</span></code> from
+<code class="docutils literal notranslate"><span class="pre">{Cz,</span> <span class="pre">Fp1}</span></code>.
+<code class="docutils literal notranslate"><span class="pre">test_pop_chansel_keeps_an_empty_quoted_token</span></code> and
+<code class="docutils literal notranslate"><span class="pre">test_pop_chansel_reads_a_brace_wrapped_channel_list</span></code> lock the
+EEGPrep selections.</p></td>
+</tr>
+<tr class="row-even"><td><p>Spectrum frequency range</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spectopo</span></code> requires <code class="docutils literal notranslate"><span class="pre">freqrange</span></code> as <code class="docutils literal notranslate"><span class="pre">[lo</span> <span class="pre">hi]</span></code> with
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">lo</span> <span class="pre">&lt;</span> <span class="pre">hi</span> <span class="pre">&lt;=</span> <span class="pre">Nyquist</span></code> and names the function in the error.
+EEGLAB <code class="docutils literal notranslate"><span class="pre">spectopo.m</span></code> line 183 rejects the same input inside
+<code class="docutils literal notranslate"><span class="pre">finputcheck</span></code> with a message that does not name the frequency bounds.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Identical dataset comparison</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_envtopo</span></code> on two identical datasets plots the near-zero
+difference. EEGLAB can raise an axes-limit error on that difference.</p></td>
+</tr>
+<tr class="row-even"><td><p>Component-envelope dataset indices</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pop_envtopo</span></code> records <code class="docutils literal notranslate"><span class="pre">EEG([i</span> <span class="pre">j])</span></code> when the dialog or an explicit
+<code class="docutils literal notranslate"><span class="pre">subindices</span></code> value names that pair in <code class="docutils literal notranslate"><span class="pre">ALLEEG</span></code>. A two-dataset list
+with no indices is recorded as <code class="docutils literal notranslate"><span class="pre">pop_envtopo(EEG,</span> <span class="pre">...)</span></code>. Replaying
+<code class="docutils literal notranslate"><span class="pre">EEG([3</span> <span class="pre">1])</span></code> keeps <code class="docutils literal notranslate"><span class="pre">[3</span> <span class="pre">1]</span></code>. EEGLAB <code class="docutils literal notranslate"><span class="pre">pop_envtopo.m</span></code> lines 170-174
+write <code class="docutils literal notranslate"><span class="pre">EEG([subindices])</span></code> only after the dialog creates
+<code class="docutils literal notranslate"><span class="pre">subindices</span></code>. A scripted two-dataset call leaves that history line
+unset, so the returned command does not name the datasets.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Component head-plot color scale</p></td>
+<td><p>Component <code class="docutils literal notranslate"><span class="pre">pop_headplot</span></code> maps use per-map <code class="docutils literal notranslate"><span class="pre">absmax</span></code> limits and the
+<code class="docutils literal notranslate"><span class="pre">jet</span></code> colormap. EEGLAB <code class="docutils literal notranslate"><span class="pre">pop_headplot.m</span></code> lines 424-439 fix component
+<code class="docutils literal notranslate"><span class="pre">maplimits</span></code> at <code class="docutils literal notranslate"><span class="pre">[-1</span> <span class="pre">1]</span></code>. <code class="docutils literal notranslate"><span class="pre">icadefs.m</span></code> selects <code class="docutils literal notranslate"><span class="pre">turbo</span></code> when
+MATLAB is newer than 20.01 and <code class="docutils literal notranslate"><span class="pre">jet</span></code> otherwise. Per-map <code class="docutils literal notranslate"><span class="pre">absmax</span></code>
+keeps small component weights visible.</p></td>
+</tr>
+<tr class="row-even"><td><p>Head-plot history assignment</p></td>
+<td><p>EEGLAB prefixes <code class="docutils literal notranslate"><span class="pre">EEG</span> <span class="pre">=</span></code> when a spline file is computed because
+<code class="docutils literal notranslate"><span class="pre">pop_headplot</span></code> returns the dataset. EEGPrep writes the spline file
+onto the dataset during the call and returns the figures, so the
+history command does not assign over <code class="docutils literal notranslate"><span class="pre">EEG</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIPFIT <code class="docutils literal notranslate"><span class="pre">standardBESA</span></code> forward model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model=&quot;standardBESA&quot;</span></code> uses the four-shell concentric sphere in
+<code class="docutils literal notranslate"><span class="pre">standard_BESA.mat</span></code> (radii 71, 72, 79, and 85 mm; conductivities
+0.33, 1, 0.0042, and 0.33). The grid and nonlinear fit follow DIPFIT.
+<code class="docutils literal notranslate"><span class="pre">model=&quot;standardBEM&quot;</span></code> uses the packaged dipoli volume described above.</p></td>
+</tr>
+<tr class="row-even"><td><p>Degenerate electrode positions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clean_channels</span></code>, spherical <code class="docutils literal notranslate"><span class="pre">eeg_interp</span></code>, <code class="docutils literal notranslate"><span class="pre">spheric_spline</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sphericalSplineInterpolate</span></code>, and <code class="docutils literal notranslate"><span class="pre">headplot</span></code> raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+when Cartesian electrode positions are identical or collinear. Planar
+or nearly planar positions, including a ring around the head, produce
+a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> and the call still runs. The test uses singular
+values of the centered position matrix, which are unchanged by
+translation and uniform scaling. A uniform hemispherical shell has
+thickness ratio 1/2; an axis below one quarter of that ratio is
+treated as missing. Inverse-distance and space-time interpolation
+stay quiet on a planar cap and raise only when the flat coordinates
+are identical or collinear. <code class="docutils literal notranslate"><span class="pre">eeg_interp</span></code> classifies the channels
+it interpolates from once three or more remain, so a collinear strip
+raises even when the filled-in channels sit off that strip. Two
+distinct source channels are not rejected for collinearity alone.
+The whole located montage is still classified, so an identical or
+collinear montage still raises and a planar montage still warns.
+Two identical source channels raise. EEGLAB
+<code class="docutils literal notranslate"><span class="pre">clean_channels</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eeg_interp</span></code> do not test the layout, so a collinear montage can
+come back as a channel deletion or an interpolation that does not
+reflect the recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Named workspace variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">importevent</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_importdata</span></code> take the event array or data
+array directly. <code class="docutils literal notranslate"><span class="pre">importevent.m</span></code> lines 199 and 228 call
+<code class="docutils literal notranslate"><span class="pre">evalin('caller',</span> <span class="pre">event)</span></code> when the event argument is a character
+name and no file of that name exists. <code class="docutils literal notranslate"><span class="pre">pop_importdata.m</span></code> documents
+<code class="docutils literal notranslate"><span class="pre">'data'</span></code> as a variable name in the base workspace and
+<code class="docutils literal notranslate"><span class="pre">pop_editset</span></code> evaluates it. EEGPrep has no caller workspace.
+<code class="docutils literal notranslate"><span class="pre">test_reference_importevent_original_named_workspace_variables</span></code>
+passes the same arrays and checks the latencies <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">topoplot</span></code> <code class="docutils literal notranslate"><span class="pre">plotchans</span></code></p></td>
+<td><p>1-based indices from <code class="docutils literal notranslate"><span class="pre">1</span></code> through <code class="docutils literal notranslate"><span class="pre">len(chan_locs)</span></code>. Empty draws
+every channel that has <code class="docutils literal notranslate"><span class="pre">theta</span></code>. This matches EEGLAB <code class="docutils literal notranslate"><span class="pre">topoplot.m</span></code>
+lines 605-608 and 703-716, including the intersection with located
+channels, and it matches <code class="docutils literal notranslate"><span class="pre">envtopo</span></code> and <code class="docutils literal notranslate"><span class="pre">headplot</span></code>. A value
+outside <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">..</span> <span class="pre">n</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming <code class="docutils literal notranslate"><span class="pre">topoplot</span></code>, the
+bad values, and that range. <code class="docutils literal notranslate"><span class="pre">'plotchans',</span> <span class="pre">[1</span> <span class="pre">2</span> <span class="pre">3]</span></code> in
+<code class="docutils literal notranslate"><span class="pre">pop_topoplot</span></code> option text selects those channels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">topoplot</span></code> common reference</p></td>
+<td><p>When there is one more channel location than value, and the last
+location is selected, that location is dropped. <code class="docutils literal notranslate"><span class="pre">topoplot.m</span></code> lines
+749-753 do the same. NaN and Inf values are removed from the
+locations and the values together (lines 760-779). A single
+<code class="docutils literal notranslate"><span class="pre">plotchans</span></code> index is kept, including <code class="docutils literal notranslate"><span class="pre">[1]</span></code> (<code class="docutils literal notranslate"><span class="pre">topoplot.m</span></code> lines
+918-923).</p></td>
+</tr>
+<tr class="row-even"><td><p>One <code class="docutils literal notranslate"><span class="pre">topoplot</span></code> location</p></td>
+<td><p>The map needs two distinct sensor locations. One selected channel, or
+sensors that average to one point, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from
+<code class="docutils literal notranslate"><span class="pre">topoplot</span> <span class="pre">griddata_v4</span></code>. MATLAB <code class="docutils literal notranslate"><span class="pre">griddata</span></code> returns a non-finite map
+and warns. Duplicate coordinates are averaged when both axis gaps are
+strictly inside <code class="docutils literal notranslate"><span class="pre">spacing(0.5</span> <span class="pre">*</span> <span class="pre">span)</span> <span class="pre">**</span> <span class="pre">(1/3)</span></code>; a gap equal to that
+tolerance stays separate, as in <code class="docutils literal notranslate"><span class="pre">mergesimpts</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Empty <code class="docutils literal notranslate"><span class="pre">topoplot</span></code> locations</p></td>
+<td><p>An interpolated <code class="docutils literal notranslate"><span class="pre">topoplot</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when channel
+locations are <code class="docutils literal notranslate"><span class="pre">None</span></code> or empty. The message names <code class="docutils literal notranslate"><span class="pre">topoplot</span></code> and
+says to load locations with <code class="docutils literal notranslate"><span class="pre">pop_chanedit</span></code> or <code class="docutils literal notranslate"><span class="pre">pop_readlocs</span></code>.
+A blank map with an empty location list draws the head.
+<code class="docutils literal notranslate"><span class="pre">plot_channel_location</span></code> uses that blank map when a channel has no
+stored location.
+EEGLAB replaces an empty <code class="docutils literal notranslate"><span class="pre">loc_file</span></code> with <code class="docutils literal notranslate"><span class="pre">DEFAULT_ELOC</span></code>
+(<code class="docutils literal notranslate"><span class="pre">chan.locs</span></code>, <code class="docutils literal notranslate"><span class="pre">icadefs.m</span></code> line 232) at <code class="docutils literal notranslate"><span class="pre">topoplot.m</span></code> lines
+358-362, then passes that filename to <code class="docutils literal notranslate"><span class="pre">readlocs</span></code>.
+<code class="docutils literal notranslate"><span class="pre">test_missing_or_empty_channel_locations_name_the_problem</span></code> locks
+the EEGPrep error.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="file-menu-and-data-i-o">
+<h2>File menu and data I/O<a class="headerlink" href="#file-menu-and-data-i-o" title="Link to this heading">#</a></h2>
+<p>These choices differ from the EEGLAB pin <code class="docutils literal notranslate"><span class="pre">8ac485f6</span></code> on purpose.</p>
+<ul class="simple">
+<li><p>Datasets stay <code class="docutils literal notranslate"><span class="pre">float64</span></code>. <code class="docutils literal notranslate"><span class="pre">option_single</span></code> is shown in Preferences and has
+no effect. Applying it would change results that are already checked against
+EEGLAB.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pop_chanevent</span></code> accepts comparisons, arithmetic, <code class="docutils literal notranslate"><span class="pre">abs</span></code>, <code class="docutils literal notranslate"><span class="pre">round</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bitand</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">|</span></code>, and parentheses. It does not evaluate arbitrary
+MATLAB text. <code class="docutils literal notranslate"><span class="pre">pop_chanevent.m</span></code> line 225 prefixes <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span></code> only when the
+expression contains no <code class="docutils literal notranslate"><span class="pre">=</span></code>, so <code class="docutils literal notranslate"><span class="pre">round(X)</span> <span class="pre">==</span> <span class="pre">-3</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">~=</span></code> leave the channel unchanged in EEGLAB. EEGPrep evaluates those
+comparisons. <code class="docutils literal notranslate"><span class="pre">bitand</span></code> on a negative or non-integer channel raises an
+error that names <code class="docutils literal notranslate"><span class="pre">pop_chanevent</span></code> and tells you to round or take the
+absolute value first. EEGLAB errors on those inputs as well, and it also
+rejects <code class="docutils literal notranslate"><span class="pre">bitand(abs(round(X)),1)</span></code> when <code class="docutils literal notranslate"><span class="pre">EEG.data</span></code> is single precision.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pop_participantinfo</span></code> records
+<code class="docutils literal notranslate"><span class="pre">[EEG,</span> <span class="pre">STUDY,</span> <span class="pre">command]</span> <span class="pre">=</span> <span class="pre">pop_participantinfo(EEG,</span> <span class="pre">STUDY);</span></code>, the line
+EEGLAB writes (<code class="docutils literal notranslate"><span class="pre">pop_participantinfo.m</span></code>). EEGLAB’s function is
+interactive-only: a <code class="docutils literal notranslate"><span class="pre">'rows'</span></code> argument opens the table and does not apply
+the rows, so a batch MATLAB session hangs. EEGPrep’s <code class="docutils literal notranslate"><span class="pre">rows</span></code> argument
+scripts that table. Replay the recorded line in EEGLAB to open the dialog.</p></li>
+<li><p>A Neuroscan CNT import keeps the file length. EEGLAB’s reader can append
+three extra samples. <code class="docutils literal notranslate"><span class="pre">loadcnt</span></code> stores the same 0-based sample offset as
+MATLAB <code class="docutils literal notranslate"><span class="pre">loadcnt</span></code>, and <code class="docutils literal notranslate"><span class="pre">pop_loadcnt</span></code> adds 1, matching <code class="docutils literal notranslate"><span class="pre">pop_loadcnt.m</span></code>
+line 152. The first boundary is kept because its duration is left unset.</p></li>
+<li><p>File-IO names an empty discontinuity annotation <code class="docutils literal notranslate"><span class="pre">boundary</span></code>. EEGLAB’s
+file-io plugin can leave that type empty.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pop_saveset</span></code> creates a missing folder. EEGLAB errors when the folder does
+not exist. A failed save does not leave a partial <code class="docutils literal notranslate"><span class="pre">.set</span></code> or <code class="docutils literal notranslate"><span class="pre">.fdt</span></code>, and
+it does not replace a file that was already there.</p></li>
+<li><p>BIDS import writes the derivative <code class="docutils literal notranslate"><span class="pre">.set</span></code> datasets and the <code class="docutils literal notranslate"><span class="pre">.study</span></code> file
+to disk under <code class="docutils literal notranslate"><span class="pre">derivatives/eeglab</span></code>, next to the data. A read-only location
+such as a DataLad or OpenNeuro mount fails because those files cannot be
+written there. Copy the dataset to a writable folder and import that copy.
+The import does not modify the raw BIDS
+folder. Resave of a file inside the raw folder is refused. A folder import
+records <code class="docutils literal notranslate"><span class="pre">[STUDY</span> <span class="pre">ALLEEG]</span> <span class="pre">=</span> <span class="pre">pop_importbids(...)</span></code> and does not pass
+<code class="docutils literal notranslate"><span class="pre">return_study</span></code>, which EEGLAB rejects. A recording with no <code class="docutils literal notranslate"><span class="pre">ses-</span></code> folder
+is written under <code class="docutils literal notranslate"><span class="pre">sub-&lt;label&gt;/eeg</span></code>.</p></li>
+<li><p>File &gt; Quit asks before discarding unsaved datasets. EEGLAB’s Quit callback
+(<code class="docutils literal notranslate"><span class="pre">eeglab.m</span></code> line 619) closes the window without asking. Cancel keeps
+EEGPrep open so the datasets can be saved first.</p></li>
+<li><p>An MFF clock latency is the exact microsecond difference between the event
+<code class="docutils literal notranslate"><span class="pre">beginTime</span></code> and the recording <code class="docutils literal notranslate"><span class="pre">recordTime</span></code>, times <code class="docutils literal notranslate"><span class="pre">srate</span></code>. On the
+bundled <code class="docutils literal notranslate"><span class="pre">testmff</span></code> recording the first <code class="docutils literal notranslate"><span class="pre">stm+</span></code> is 203960 microseconds
+after the record time, which is 50.99 samples at 250 Hz, and the epoch
+latency is -2.042 ms. EEGLAB reports 50.990568 samples.
+<code class="docutils literal notranslate"><span class="pre">mff_decodetime.m</span></code> uses <code class="docutils literal notranslate"><span class="pre">1.15251e-11</span></code> days per microsecond, about 0.42%
+below <code class="docutils literal notranslate"><span class="pre">1e-6/86400</span></code> (<code class="docutils literal notranslate"><span class="pre">1.157407e-11</span></code>). MATLAB’s string <code class="docutils literal notranslate"><span class="pre">datenum</span></code> then
+mis-parses the timestamp by 0.16 to 2.44 microseconds. EEGPrep does not
+copy either error. <code class="docutils literal notranslate"><span class="pre">classid</span></code> is <code class="docutils literal notranslate"><span class="pre">EVNT</span></code> when the XML omits it, which is
+<code class="docutils literal notranslate"><span class="pre">Event.getClassID()</span></code>. <code class="docutils literal notranslate"><span class="pre">mffkeys</span></code> is <code class="docutils literal notranslate"><span class="pre">char(keylist)</span></code> with a space after
+each colon: <code class="docutils literal notranslate"><span class="pre">[cel#:</span> <span class="pre">1,</span> <span class="pre">obs#:</span> <span class="pre">3,</span> <span class="pre">...]</span></code>. Category events use the same key
+text, for example <code class="docutils literal notranslate"><span class="pre">[#seg:</span> <span class="pre">15,</span> <span class="pre">subj:</span> <span class="pre">...]</span></code>, keep <code class="docutils literal notranslate"><span class="pre">classid</span></code> empty, and
+include <code class="docutils literal notranslate"><span class="pre">mffkeysbackup</span></code>. Category segments keep the <code class="docutils literal notranslate"><span class="pre">status</span></code> attribute
+from <code class="docutils literal notranslate"><span class="pre">&lt;seg</span> <span class="pre">status=&quot;...&quot;&gt;</span></code>, and track events carry the same field.</p></li>
+<li><p>The BIDS export wizard opens from an empty session: a welcome page, then a
+file grid with one task per file. The welcome button is <code class="docutils literal notranslate"><span class="pre">Continue</span></code>. The
+grid shows 10 numbered rows per page, a <code class="docutils literal notranslate"><span class="pre">browse</span></code> column header, a browse
+button and a <code class="docutils literal notranslate"><span class="pre">Clear</span></code> button on each row, and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> page buttons.
+The Clear column has no header. <code class="docutils literal notranslate"><span class="pre">pop_studywizard.m</span></code> writes the button as
+<code class="docutils literal notranslate"><span class="pre">CLear</span></code>; <code class="docutils literal notranslate"><span class="pre">supergui</span></code> displays <code class="docutils literal notranslate"><span class="pre">Clear</span></code>, and that is the label EEGPrep
+uses. <code class="docutils literal notranslate"><span class="pre">Clear</span></code> empties that row. <code class="docutils literal notranslate"><span class="pre">pop_studywizard</span></code> has the same per-row
+button.
+Participant info is one row per dataset, and event-field Levels, LongName,
+Description, and Units are written to one <code class="docutils literal notranslate"><span class="pre">task-&lt;task&gt;_events.json</span></code> at
+the dataset root. Power-line frequency is stored as a number when the EEG
+or the prompt supplies 50 or 60, and stays <code class="docutils literal notranslate"><span class="pre">n/a</span></code> when a scripted export
+has no value. The export asks for the frequency when that field is still
+<code class="docutils literal notranslate"><span class="pre">n/a</span></code>.</p></li>
+<li><p>BIDS coordinate-system names drop <code class="docutils literal notranslate"><span class="pre">task-</span></code>, <code class="docutils literal notranslate"><span class="pre">desc-</span></code>, and <code class="docutils literal notranslate"><span class="pre">run-</span></code>.
+EEGLAB’s electrode writer drops only <code class="docutils literal notranslate"><span class="pre">task-</span></code> and <code class="docutils literal notranslate"><span class="pre">desc-</span></code> and can emit a
+<code class="docutils literal notranslate"><span class="pre">run-</span></code> name that the BIDS validator rejects. The <code class="docutils literal notranslate"><span class="pre">sample</span></code> column in
+<code class="docutils literal notranslate"><span class="pre">events.tsv</span></code> is the integer sample index.</p></li>
+<li><p>EDF export keeps events as EDF+ annotations and does not pad the recording.
+EEGLAB can add an event channel and drop annotations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pop_studyerp</span></code> fills subject codes <code class="docutils literal notranslate"><span class="pre">S01</span></code>, <code class="docutils literal notranslate"><span class="pre">S02</span></code>, … from the subject
+index. EEGLAB does the same with <code class="docutils literal notranslate"><span class="pre">sprintf('S%2.2d',</span> <span class="pre">index)</span></code> and does not
+wait for those codes to be typed. Each dataset cell has a browse button,
+and the commands are ordered with condition as the outer loop.</p></li>
+<li><p>The task-info dialog scrolls. EEGLAB draws a dialog taller than a laptop
+screen.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pop_importerplab</span></code> Cancel returns without changing the dataset. EEGLAB
+errors on Cancel.</p></li>
+<li><p>The main-window size in MB rounds half away from zero to one decimal.
+Python object sizes can still differ from MATLAB <code class="docutils literal notranslate"><span class="pre">whos</span></code>.</p></li>
+</ul>
+</section>
+<section id="plugin-migration">
+<h2>Plugin Migration<a class="headerlink" href="#plugin-migration" title="Link to this heading">#</a></h2>
+<p>Bundled plugins are importable from <code class="docutils literal notranslate"><span class="pre">eegprep</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eegprep</span><span class="w"> </span><span class="kn">import</span> <span class="n">pop_clean_rawdata</span><span class="p">,</span> <span class="n">pop_eegfiltnew</span><span class="p">,</span> <span class="n">pop_iclabel</span><span class="p">,</span> <span class="n">pop_dipfit_settings</span>
+</pre></div>
+</div>
+<p>External EEGLAB MATLAB plugins are not loaded by path. EEGPrep extensions are
+normal Python packages discovered through the <code class="docutils literal notranslate"><span class="pre">eegprep.extensions</span></code> entry
+point. See <a class="reference internal" href="plugins.html#plugins"><span class="std std-ref">Bundled Plugins and Extensions</span></a> and <a class="reference internal" href="extensions.html#extensions"><span class="std std-ref">External Extensions</span></a> for the package format.</p>
+</section>
+<section id="when-to-stay-in-mne-or-matlab">
+<h2>When to Stay in MNE or MATLAB<a class="headerlink" href="#when-to-stay-in-mne-or-matlab" title="Link to this heading">#</a></h2>
+<p>Use MNE-Python when your analysis depends on MNE-native object workflows,
+forward models, reports, or statistics. Use MATLAB EEGLAB when you need an
+unported MATLAB-only plugin or toolbox today. Use EEGPrep when you want
+familiar preprocessing and review workflows in Python with standalone package
+behavior.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="glossary.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Glossary</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gui_console_session.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">GUI and Console Together</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-carries-over">What Carries Over</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes">What Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-translation-examples">Command Translation Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#history-replay">History Replay</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing-boundaries">Indexing Boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matlab-structure-transport">MATLAB Structure Transport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-differences-from-eeglab">Known Differences from EEGLAB</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-menu-and-data-i-o">File menu and data I/O</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugin-migration">Plugin Migration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-stay-in-mne-or-matlab">When to Stay in MNE or MATLAB</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, EEGPrep contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

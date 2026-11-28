@@ -1,0 +1,9 @@
+﻿ExtensionStatus
+===============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionStatus
+   :members:
+   :inherited-members:
+   :show-inheritance:

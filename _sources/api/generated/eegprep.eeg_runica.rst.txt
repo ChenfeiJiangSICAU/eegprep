@@ -1,0 +1,6 @@
+﻿eeg\_runica
+===========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: eeg_runica

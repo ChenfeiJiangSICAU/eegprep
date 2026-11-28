@@ -1,0 +1,6 @@
+﻿timewarp
+========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: timewarp

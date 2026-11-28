@@ -1,0 +1,9 @@
+﻿ExtensionSpec
+=============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionSpec
+   :members:
+   :inherited-members:
+   :show-inheritance:

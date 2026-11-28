@@ -1,0 +1,9 @@
+﻿ExtensionSourceType
+===================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionSourceType
+   :members:
+   :inherited-members:
+   :show-inheritance:

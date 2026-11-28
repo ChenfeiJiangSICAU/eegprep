@@ -1,0 +1,6 @@
+﻿iclabel
+=======
+
+.. currentmodule:: eegprep
+
+.. autofunction:: iclabel

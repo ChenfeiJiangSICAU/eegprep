@@ -1,0 +1,6 @@
+﻿rspfunc
+=======
+
+.. currentmodule:: eegprep
+
+.. autofunction:: rspfunc

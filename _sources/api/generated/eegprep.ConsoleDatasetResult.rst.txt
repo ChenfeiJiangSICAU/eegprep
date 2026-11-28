@@ -1,0 +1,9 @@
+﻿ConsoleDatasetResult
+====================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ConsoleDatasetResult
+   :members:
+   :inherited-members:
+   :show-inheritance:

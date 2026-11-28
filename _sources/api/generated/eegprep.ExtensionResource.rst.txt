@@ -1,0 +1,9 @@
+﻿ExtensionResource
+=================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionResource
+   :members:
+   :inherited-members:
+   :show-inheritance:

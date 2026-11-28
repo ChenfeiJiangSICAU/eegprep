@@ -1,0 +1,9 @@
+﻿ConsolePopResult
+================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ConsolePopResult
+   :members:
+   :inherited-members:
+   :show-inheritance:

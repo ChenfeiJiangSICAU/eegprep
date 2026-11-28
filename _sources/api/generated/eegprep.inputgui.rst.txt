@@ -1,0 +1,6 @@
+﻿inputgui
+========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: inputgui

@@ -1,0 +1,6 @@
+﻿correctfit
+==========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: correctfit

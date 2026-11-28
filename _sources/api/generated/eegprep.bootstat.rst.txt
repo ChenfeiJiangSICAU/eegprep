@@ -1,0 +1,6 @@
+﻿bootstat
+========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: bootstat

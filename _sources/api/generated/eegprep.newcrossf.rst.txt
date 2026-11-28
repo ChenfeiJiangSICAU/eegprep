@@ -1,0 +1,6 @@
+﻿newcrossf
+=========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: newcrossf

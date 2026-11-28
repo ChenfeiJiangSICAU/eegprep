@@ -1,0 +1,2936 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; EEGPrep manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=92c3505e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo.jpg"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the EEGPrep manual..."
+         aria-label="Search the EEGPrep manual..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/logo.jpg" class="logo__image only-light" alt=""/>
+    <img src="_static/logo.jpg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">eegprep</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    Functions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="contributing.html">
+    Contributing to EEGPrep
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="development.html">
+    Development Setup
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="releasing.html">
+    Releasing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pyodide_benchmark.html">
+    Pyodide browser execution, benchmarks, and ICLabel parity
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sccn/eegprep" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#Symbols"><strong>Symbols</strong></a>
+ | <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="Symbols">Symbols</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-.fdt-file"><strong>.fdt file</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-.set-file"><strong>.set file</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="_">_</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.__dir__">__dir__() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.__dir__">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.__dir__">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj.__getattr__">__getattr__() (EEGobj method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj.__init__">__init__() (EEGobj method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj.__repr__">__repr__() (EEGobj method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj.__setattr__">__setattr__() (EEGobj method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj.__str__">__str__() (EEGobj method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.abspeak.html#eegprep.abspeak">abspeak() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.accept_pop_result">accept_pop_result() (EEGPrepConsoleWorkspace method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.action">action (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.actions">actions (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.active_gui_action">active_gui_action() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.add_change_listener">add_change_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.add_command_echo_listener">add_command_echo_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.add_gui_action_listener">add_gui_action_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.add_history">add_history() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.after_execute">after_execute() (EEGPrepConsoleWorkspace method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.ALLCOM">ALLCOM (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.ALLEEG">ALLEEG (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.allow_private">allow_private (CatalogValidationOptions attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Amplitude"><strong>Amplitude</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.angtimewarp.html#eegprep.angtimewarp">angtimewarp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.anova1_cell.html#eegprep.anova1_cell">anova1_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.anova1rm_cell.html#eegprep.anova1rm_cell">anova1rm_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.anova2_cell.html#eegprep.anova2_cell">anova2_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.anova2rm_cell.html#eegprep.anova2rm_cell">anova2rm_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.api_version">api_version (ExtensionSpec attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.apply_workspace_state">apply_workspace_state() (EEGPrepSession method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Artifact"><strong>Artifact</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Artifact-Detection-Threshold"><strong>Artifact Detection Threshold</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Artifact-Subspace-Reconstruction-ASR"><strong>Artifact Subspace Reconstruction (ASR)</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_action_callable">assert_action_callable() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_action_history_result">assert_action_history_result() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_actions_load">assert_actions_load() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_all_static_contracts">assert_all_static_contracts() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.assert_extension_entry_point_loads.html#eegprep.assert_extension_entry_point_loads">assert_extension_entry_point_loads() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_help_resources_exist">assert_help_resources_exist() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_menus_register">assert_menus_register() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_pop_function_callable">assert_pop_function_callable() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_pop_function_history_result">assert_pop_function_history_result() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_pop_functions_load">assert_pop_functions_load() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.assert_spec_valid">assert_spec_valid() (ExtensionTestHarness method)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.astype">astype() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.LazyImport.html#eegprep.LazyImport.attr">attr (LazyImport attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.available">available (ExtensionCatalog property)</a>
+</li>
+      <li><a href="api/generated/eegprep.averef.html#eegprep.averef">averef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.axcopy.html#eegprep.axcopy">axcopy() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.BACKCOLOR">BACKCOLOR (ICADefaults attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.BACKEEGLABCOLOR">BACKEEGLABCOLOR (ICADefaults attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Baseline"><strong>Baseline</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Baseline-Correction"><strong>Baseline Correction</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Batch-Processing"><strong>Batch Processing</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.begin_gui_action">begin_gui_action() (EEGPrepSession method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-BIDS"><strong>BIDS</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.bids_list_eeg_files.html#eegprep.bids_list_eeg_files">bids_list_eeg_files() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.bids_preproc.html#eegprep.bids_preproc">bids_preproc() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.biosig2eeglabevent.html#eegprep.biosig2eeglabevent">biosig2eeglabevent() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Blind-Source-Separation"><strong>Blind Source Separation</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.blockave.html#eegprep.blockave">blockave() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.bootstat.html#eegprep.bootstat">bootstat() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-BrainVision"><strong>BrainVision</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.build_safe_install_commands.html#eegprep.build_safe_install_commands">build_safe_install_commands() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.build_safe_update_commands.html#eegprep.build_safe_update_commands">build_safe_update_commands() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.BUNDLED">BUNDLED (ExtensionSourceType attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.BUNDLED">(ExtensionStatus attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.bundled_plugins.html#eegprep.bundled_plugins">bundled_plugins() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.button_size">button_size (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.by_name">by_name() (ExtensionCatalog method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.by_package">by_package() (ExtensionCatalog method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.callback">callback (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CallbackSpec.html#eegprep.CallbackSpec">CallbackSpec (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.cancel_first">cancel_first (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.cancel_label">cancel_label (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.capabilities">capabilities (ExtensionAction attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.capabilities">(ExtensionCatalogEntry attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.capabilities">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.capitalize">capitalize() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.capitalize">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.capitalize">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.carry_current_history">carry_current_history() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.cart2topo.html#eegprep.cart2topo">cart2topo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.casefold">casefold() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.casefold">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.casefold">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CATALOG_SCHEMA_VERSION.html#eegprep.CATALOG_SCHEMA_VERSION">CATALOG_SCHEMA_VERSION (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType">CatalogSourceType (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationIssue.html#eegprep.CatalogValidationIssue">CatalogValidationIssue (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions">CatalogValidationOptions (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationReport.html#eegprep.CatalogValidationReport">CatalogValidationReport (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.cbar.html#eegprep.cbar">cbar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.celltomat.html#eegprep.celltomat">celltomat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.center">center() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.center">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.center">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.chancenter.html#eegprep.chancenter">chancenter() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.change_file">change_file() (MemmapData method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Channel"><strong>Channel</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.channel_robust_amplitude.html#eegprep.channel_robust_amplitude">channel_robust_amplitude() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.check_extension_compatibility.html#eegprep.check_extension_compatibility">check_extension_compatibility() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.check_import">check_import (CatalogValidationOptions attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.check_installed">check_installed (CatalogValidationOptions attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.checked">checked (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.checkset.html#eegprep.checkset">checkset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.children">children (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_artifacts.html#eegprep.clean_artifacts">clean_artifacts() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_asr.html#eegprep.clean_asr">clean_asr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_channels.html#eegprep.clean_channels">clean_channels() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_channels_nolocs.html#eegprep.clean_channels_nolocs">clean_channels_nolocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_drifts.html#eegprep.clean_drifts">clean_drifts() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_flatlines.html#eegprep.clean_flatlines">clean_flatlines() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_rawdata_vis_artifacts.html#eegprep.clean_rawdata_vis_artifacts">clean_rawdata_vis_artifacts() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.clean_rawdata_vis_artifacts_diagnostics.html#eegprep.clean_rawdata_vis_artifacts_diagnostics">clean_rawdata_vis_artifacts_diagnostics() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.clean_windows.html#eegprep.clean_windows">clean_windows() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.clear_all">clear_all() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.clear_history">clear_history() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.clear_last_command">clear_last_command() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.clone_current">clone_current() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.close">close() (EEGPrepConsoleWorkspace method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.close">(MemmapData method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.close_file">close_file() (MemmapData method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Coherence"><strong>Coherence</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.column_spacing">column_spacing (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.compare.html#eegprep.compare">compare() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Component"><strong>Component</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.compute_spectra.html#eegprep.compute_spectra">compute_spectra() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.compvar.html#eegprep.compvar">compvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.concatdata.html#eegprep.concatdata">concatdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ConsoleDatasetResult.html#eegprep.ConsoleDatasetResult">ConsoleDatasetResult (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ConsolePopResult.html#eegprep.ConsolePopResult">ConsolePopResult (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.content_margins">content_margins (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.controls">controls (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec">ControlSpec (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.convertlocs.html#eegprep.convertlocs">convertlocs() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Convolution"><strong>Convolution</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.copy">copy() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.copyaxis.html#eegprep.copyaxis">copyaxis() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.coregister.html#eegprep.coregister">coregister() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.corrcoef_cell.html#eegprep.corrcoef_cell">corrcoef_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.correct_mc.html#eegprep.correct_mc">correct_mc() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.correctfit.html#eegprep.correctfit">correctfit() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Correlation"><strong>Correlation</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.corrmap.html#eegprep.corrmap">corrmap() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.count">count() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.count">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.count">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Covariance"><strong>Covariance</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.covary.html#eegprep.covary">covary() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.crossf.html#eegprep.crossf">crossf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.CURATED">CURATED (ExtensionSourceType attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.CURATED">(ExtensionStatus attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.current_eeg">current_eeg() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.current_eegprep_version">current_eegprep_version (CatalogValidationOptions attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.current_set_value">current_set_value() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.CURRENTSET">CURRENTSET (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.CURRENTSTUDY">CURRENTSTUDY (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Cutoff-Frequency"><strong>Cutoff Frequency</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.dataFile">dataFile (MemmapData property)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.dataset_state_token">dataset_state_token() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.dataset_summaries">dataset_summaries() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.datlim.html#eegprep.datlim">datlim() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.decodechan.html#eegprep.decodechan">decodechan() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.DEFAULT_EPOCH">DEFAULT_EPOCH (ICADefaults attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.DEFAULT_SRATE">DEFAULT_SRATE (ICADefaults attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.DEFAULT_TIMLIM">DEFAULT_TIMLIM (ICADefaults attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.delete">delete() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.delete_current">delete_current() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.delete_indices">delete_indices() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.dependencies">dependencies (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.description">description (ExtensionAction attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.description">(ExtensionCatalogEntry attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionPopFunction.html#eegprep.ExtensionPopFunction.description">(ExtensionPopFunction attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.description">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.design_eegfiltnew.html#eegprep.design_eegfiltnew">design_eegfiltnew() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.dftfilt.html#eegprep.dftfilt">dftfilt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.dftfilt2.html#eegprep.dftfilt2">dftfilt2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.dftfilt3.html#eegprep.dftfilt3">dftfilt3() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec">DialogSpec (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.dimensions">dimensions (MemmapData property)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Dipole"><strong>Dipole</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.DISABLED">DISABLED (ExtensionStatus attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRegistry.html#eegprep.ExtensionRegistry.discover">discover() (ExtensionRegistry method)</a>
+</li>
+      <li><a href="api/generated/eegprep.discover_extensions.html#eegprep.discover_extensions">discover_extensions() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.disp.html#eegprep.disp">disp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.display_name">display_name (ExtensionAction attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.display_name">(ExtensionCatalogEntry attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.display_name">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.docs_url">docs_url (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.docs_url">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Downsampling"><strong>Downsampling</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.dtype">dtype (MemmapData property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.echo_command">echo_command() (EEGPrepSession method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-EDF"><strong>EDF</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.EEG">EEG (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg2mne.html#eegprep.eeg2mne">eeg2mne() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_addnewevents.html#eegprep.eeg_addnewevents">eeg_addnewevents() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_amica.html#eegprep.eeg_amica">eeg_amica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_amplitudearea.html#eegprep.eeg_amplitudearea">eeg_amplitudearea() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_autocorr.html#eegprep.eeg_autocorr">eeg_autocorr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_autocorr_fftw.html#eegprep.eeg_autocorr_fftw">eeg_autocorr_fftw() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_autocorr_welch.html#eegprep.eeg_autocorr_welch">eeg_autocorr_welch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_boundarytype.html#eegprep.eeg_boundarytype">eeg_boundarytype() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_chaninds.html#eegprep.eeg_chaninds">eeg_chaninds() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_checkchanlocs.html#eegprep.eeg_checkchanlocs">eeg_checkchanlocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_checkset.html#eegprep.eeg_checkset">eeg_checkset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_checkset_strict_mode.html#eegprep.eeg_checkset_strict_mode">eeg_checkset_strict_mode() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_compare.html#eegprep.eeg_compare">eeg_compare() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_context.html#eegprep.eeg_context">eeg_context() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_decodechan.html#eegprep.eeg_decodechan">eeg_decodechan() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_eeg2mne.html#eegprep.eeg_eeg2mne">eeg_eeg2mne() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_eegrej.html#eegprep.eeg_eegrej">eeg_eegrej() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_emptyset.html#eegprep.eeg_emptyset">eeg_emptyset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_eventhist.html#eegprep.eeg_eventhist">eeg_eventhist() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_eventtypes.html#eegprep.eeg_eventtypes">eeg_eventtypes() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_findboundaries.html#eegprep.eeg_findboundaries">eeg_findboundaries() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_getdatact.html#eegprep.eeg_getdatact">eeg_getdatact() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_getepochevent.html#eegprep.eeg_getepochevent">eeg_getepochevent() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_getica.html#eegprep.eeg_getica">eeg_getica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_getversion.html#eegprep.eeg_getversion">eeg_getversion() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_helphelp.html#eegprep.eeg_helphelp">eeg_helphelp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_hist.html#eegprep.eeg_hist">eeg_hist() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_icalabelstat.html#eegprep.eeg_icalabelstat">eeg_icalabelstat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_icflag.html#eegprep.eeg_icflag">eeg_icflag() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_insertbound.html#eegprep.eeg_insertbound">eeg_insertbound() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_interp.html#eegprep.eeg_interp">eeg_interp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_lat2point.html#eegprep.eeg_lat2point">eeg_lat2point() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_matchchans.html#eegprep.eeg_matchchans">eeg_matchchans() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_mergechan.html#eegprep.eeg_mergechan">eeg_mergechan() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_mergelocs.html#eegprep.eeg_mergelocs">eeg_mergelocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_mne2eeg.html#eegprep.eeg_mne2eeg">eeg_mne2eeg() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_mne2eeg_epochs.html#eegprep.eeg_mne2eeg_epochs">eeg_mne2eeg_epochs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_ms2f.html#eegprep.eeg_ms2f">eeg_ms2f() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_multieegplot.html#eegprep.eeg_multieegplot">eeg_multieegplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEG_OPTIONS.html#eegprep.EEG_OPTIONS">EEG_OPTIONS (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_picard.html#eegprep.eeg_picard">eeg_picard() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_point2lat.html#eegprep.eeg_point2lat">eeg_point2lat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_pv.html#eegprep.eeg_pv">eeg_pv() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_pvaf.html#eegprep.eeg_pvaf">eeg_pvaf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_readoptions.html#eegprep.eeg_readoptions">eeg_readoptions() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_regepochs.html#eegprep.eeg_regepochs">eeg_regepochs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_rejsuperpose.html#eegprep.eeg_rejsuperpose">eeg_rejsuperpose() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_retrieve.html#eegprep.eeg_retrieve">eeg_retrieve() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_rpsd.html#eegprep.eeg_rpsd">eeg_rpsd() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_runica.html#eegprep.eeg_runica">eeg_runica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_store.html#eegprep.eeg_store">eeg_store() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_time2prev.html#eegprep.eeg_time2prev">eeg_time2prev() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_timeinterp.html#eegprep.eeg_timeinterp">eeg_timeinterp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeg_urlatency.html#eegprep.eeg_urlatency">eeg_urlatency() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegfilt.html#eegprep.eegfilt">eegfilt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegh.html#eegprep.eegh">eegh() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-EEGLAB"><strong>EEGLAB</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.eeglab.html#eegprep.eeglab">eeglab() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeglab_clean_artifacts.html#eegprep.eeglab_clean_artifacts">eeglab_clean_artifacts() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eeglab_execmenu.html#eegprep.eeglab_execmenu">eeglab_execmenu() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.eeglab_source">eeglab_source (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegmovie.html#eegprep.eegmovie">eegmovie() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGobj.html#eegprep.EEGobj">EEGobj (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegplot.html#eegprep.eegplot">eegplot() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.eegplot2event.html#eegprep.eegplot2event">eegplot2event() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegplot2trial.html#eegprep.eegplot2trial">eegplot2trial() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.eegprep_requires">eegprep_requires (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.eegprep_requires">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace">EEGPrepConsoleWorkspace (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession">EEGPrepSession (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegrej.html#eegprep.eegrej">eegrej() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eegthresh.html#eegprep.eegthresh">eegthresh() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Electrode"><strong>Electrode</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.empty">empty() (MemmapData class method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.enabled">enabled (ControlSpec attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.enabled">(ExtensionMenu attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.enabled">(ExtensionRecord attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.encode">encode() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.encode">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.encode">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.end_gui_action">end_gui_action() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.endswith">endswith() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.endswith">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.endswith">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.entries">entries (ExtensionCatalog attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.entropy_rej.html#eegprep.entropy_rej">entropy_rej() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationIssue.html#eegprep.CatalogValidationIssue.entry_id">entry_id (CatalogValidationIssue attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.entry_point_name">entry_point_name (ExtensionRecord attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.entry_point_name">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.entry_points_provider">entry_points_provider() (CatalogValidationOptions method)</a>
+</li>
+      <li><a href="api/generated/eegprep.env.html#eegprep.env">env() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.envtopo.html#eegprep.envtopo">envtopo() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Epoch"><strong>Epoch</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.epoch.html#eegprep.epoch">epoch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.erpimage.html#eegprep.erpimage">erpimage() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.errordlg2.html#eegprep.errordlg2">errordlg2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationReport.html#eegprep.CatalogValidationReport.errors">errors (CatalogValidationReport attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.errors">(ExtensionCatalog attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.errors">(ExtensionRecord attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult.errors">(ExtensionValidationResult property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.eucl.html#eegprep.eucl">eucl() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Event"><strong>Event</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.eventalign.html#eegprep.eventalign">eventalign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.eventlock.html#eegprep.eventlock">eventlock() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.execute_history_command">execute_history_command() (EEGPrepConsoleWorkspace method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource.exists">exists() (ExtensionResource method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.expandtabs">expandtabs() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.expandtabs">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.expandtabs">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EXTENSION_COMPATIBILITY_POLICY.html#eegprep.EXTENSION_COMPATIBILITY_POLICY">EXTENSION_COMPATIBILITY_POLICY (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EXTENSION_CURATION_POLICY_URL.html#eegprep.EXTENSION_CURATION_POLICY_URL">EXTENSION_CURATION_POLICY_URL (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EXTENSION_NAMING_PREFIX.html#eegprep.EXTENSION_NAMING_PREFIX">EXTENSION_NAMING_PREFIX (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EXTENSION_TRUST_MESSAGE.html#eegprep.EXTENSION_TRUST_MESSAGE">EXTENSION_TRUST_MESSAGE (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.extension_version_satisfies.html#eegprep.extension_version_satisfies">extension_version_satisfies() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction">ExtensionAction (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog">ExtensionCatalog (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry">ExtensionCatalogEntry (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionDependency.html#eegprep.ExtensionDependency">ExtensionDependency (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionLoadError.html#eegprep.ExtensionLoadError">ExtensionLoadError</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu">ExtensionMenu (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionPopFunction.html#eegprep.ExtensionPopFunction">ExtensionPopFunction (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord">ExtensionRecord (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRegistry.html#eegprep.ExtensionRegistry">ExtensionRegistry (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource">ExtensionResource (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType">ExtensionSourceType (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec">ExtensionSpec (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus">ExtensionStatus (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness">ExtensionTestHarness (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult">ExtensionValidationResult (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.extra_stylesheet">extra_stylesheet (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.eyelike.html#eegprep.eyelike">eyelike() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.FAILED_IMPORT">FAILED_IMPORT (ExtensionStatus attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Fast-Fourier-Transform-FFT"><strong>Fast Fourier Transform (FFT)</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-FastICA"><strong>FastICA</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.fastif.html#eegprep.fastif">fastif() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.fdr.html#eegprep.fdr">fdr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationIssue.html#eegprep.CatalogValidationIssue.field">field (CatalogValidationIssue attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-FIF"><strong>FIF</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.filename">filename (MemmapData property)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Filter"><strong>Filter</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Filter-Order"><strong>Filter Order</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Filtering"><strong>Filtering</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.find">find() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.find">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.find">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.findboundaries.html#eegprep.findboundaries">findboundaries() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.finputcheck.html#eegprep.finputcheck">finputcheck() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.fir_filterdcpadded.html#eegprep.fir_filterdcpadded">fir_filterdcpadded() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.firfiltreport.html#eegprep.firfiltreport">firfiltreport() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.firfiltsplit.html#eegprep.firfiltsplit">firfiltsplit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.firgauss.html#eegprep.firgauss">firgauss() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.firws.html#eegprep.firws">firws() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.firwsord.html#eegprep.firwsord">firwsord() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.floatread.html#eegprep.floatread">floatread() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.floatwrite.html#eegprep.floatwrite">floatwrite() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.flush">flush() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.font_weight">font_weight (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.forcelocs.html#eegprep.forcelocs">forcelocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.format">format() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.CatalogValidationIssue.html#eegprep.CatalogValidationIssue.format">(CatalogValidationIssue method)</a>
+</li>
+        <li><a href="api/generated/eegprep.CatalogValidationReport.html#eegprep.CatalogValidationReport.format">(CatalogValidationReport method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.format">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.format">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.format_map">format_map() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.format_map">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.format_map">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.format_plugin_menu.html#eegprep.format_plugin_menu">format_plugin_menu() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Fourier-Transform"><strong>Fourier Transform</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Frequency-Band"><strong>Frequency Band</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.from_array">from_array() (MemmapData class method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionTestHarness.html#eegprep.ExtensionTestHarness.from_entry_point">from_entry_point() (ExtensionTestHarness class method)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.function_name">function_name (DialogSpec attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.gabor2d.html#eegprep.gabor2d">gabor2d() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.gauss.html#eegprep.gauss">gauss() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.gauss2d.html#eegprep.gauss2d">gauss2d() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.gauss3d.html#eegprep.gauss3d">gauss3d() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.geometry">geometry (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.geomvert">geomvert (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRegistry.html#eegprep.ExtensionRegistry.get">get() (ExtensionRegistry method)</a>
+</li>
+      <li><a href="api/generated/eegprep.getchanlist.html#eegprep.getchanlist">getchanlist() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.gethelpvar.html#eegprep.gethelpvar">gethelpvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.getipsph.html#eegprep.getipsph">getipsph() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.getkeyval.html#eegprep.getkeyval">getkeyval() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.GIT">GIT (CatalogSourceType attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.gradmap.html#eegprep.gradmap">gradmap() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.gradplot.html#eegprep.gradplot">gradplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.gui.html#eegprep.gui">gui() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.gui_action">gui_action() (EEGPrepSession method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-HDF5"><strong>HDF5</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.headmovie.html#eegprep.headmovie">headmovie() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.headplot.html#eegprep.headplot">headplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.help_label">help_label (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.help_resources">help_resources (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.help_text">help_text (DialogSpec attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.helpforexe.html#eegprep.helpforexe">helpforexe() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.hist2.html#eegprep.hist2">hist2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.history_command_at">history_command_at() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.horizontal_scroll">horizontal_scroll (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.hungarian.html#eegprep.hungarian">hungarian() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Hz-Hertz"><strong>Hz (Hertz)</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.HZDIR">HZDIR (ICADefaults attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.icaact.html#eegprep.icaact">icaact() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.ICABINARY">ICABINARY (ICADefaults attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults">ICADefaults (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.icadefs.html#eegprep.icadefs">icadefs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.icaproj.html#eegprep.icaproj">icaproj() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.icavar.html#eegprep.icavar">icavar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ICL_feature_extractor.html#eegprep.ICL_feature_extractor">ICL_feature_extractor() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.iclabel.html#eegprep.iclabel">iclabel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.iclabel_async.html#eegprep.iclabel_async">iclabel_async() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.imagescloglog.html#eegprep.imagescloglog">imagescloglog() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.imagesclogy.html#eegprep.imagesclogy">imagesclogy() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.importevent.html#eegprep.importevent">importevent() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.INCOMPATIBLE">INCOMPATIBLE (ExtensionStatus attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult.incompatible">incompatible (ExtensionValidationResult attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Independent-Component-Analysis-ICA"><strong>Independent Component Analysis (ICA)</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.index">index() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.index">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.index">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Infomax-ICA"><strong>Infomax ICA</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.inputdlg2.html#eegprep.inputdlg2">inputdlg2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.inputgui.html#eegprep.inputgui">inputgui() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.insert_after">insert_after (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.insert_before">insert_before (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.install_target">install_target (ExtensionCatalogEntry property)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.INSTALLED">INSTALLED (ExtensionSourceType attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.INSTALLED">(ExtensionStatus attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.interp.html#eegprep.interp">interp() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Interpolation"><strong>Interpolation</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.INVALID_SPEC">INVALID_SPEC (ExtensionStatus attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult.invalid_spec">invalid_spec (ExtensionValidationResult attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.invfirwsord.html#eegprep.invfirwsord">invfirwsord() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.invkaiserbeta.html#eegprep.invkaiserbeta">invkaiserbeta() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.is_active">is_active (ExtensionRecord property)</a>
+</li>
+      <li><a href="api/generated/eegprep.is_sccn.html#eegprep.is_sccn">is_sccn() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isalnum">isalnum() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isalnum">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isalnum">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isalpha">isalpha() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isalpha">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isalpha">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isascii">isascii() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isascii">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isascii">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isdecimal">isdecimal() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isdecimal">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isdecimal">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isdigit">isdigit() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isdigit">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isdigit">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.iseeglabdeployed.html#eegprep.iseeglabdeployed">iseeglabdeployed() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isidentifier">isidentifier() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isidentifier">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isidentifier">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.islower">islower() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.islower">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.islower">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isnumeric">isnumeric() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isnumeric">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isnumeric">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isprintable">isprintable() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isprintable">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isprintable">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isspace">isspace() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isspace">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isspace">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.istitle">istitle() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.istitle">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.istitle">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.isupper">isupper() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.isupper">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.isupper">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.join">join() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.join">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.join">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.jointprob.html#eegprep.jointprob">jointprob() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.kaiserbeta.html#eegprep.kaiserbeta">kaiserbeta() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.kmeans_st.html#eegprep.kmeans_st">kmeans_st() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.kmeanscluster.html#eegprep.kmeanscluster">kmeanscluster() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.known_differences">known_differences (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.kurt.html#eegprep.kurt">kurt() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.label">label (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.laplac2d.html#eegprep.laplac2d">laplac2d() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.LASTCOM">LASTCOM (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.lat2point.html#eegprep.lat2point">lat2point() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Latency"><strong>Latency</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.LazyImport.html#eegprep.LazyImport">LazyImport (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.line_noise_excess_db.html#eegprep.line_noise_excess_db">line_noise_excess_db() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.listdlg2.html#eegprep.listdlg2">listdlg2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.ljust">ljust() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.ljust">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.ljust">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.load">load() (ExtensionAction method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionPopFunction.html#eegprep.ExtensionPopFunction.load">(ExtensionPopFunction method)</a>
+</li>
+        <li><a href="api/generated/eegprep.LazyImport.html#eegprep.LazyImport.load">(LazyImport method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.load_catalog_entries.html#eegprep.load_catalog_entries">load_catalog_entries() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.load_extension_catalog.html#eegprep.load_extension_catalog">load_extension_catalog() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.loadcnt.html#eegprep.loadcnt">loadcnt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.loadeeg.html#eegprep.loadeeg">loadeeg() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.loadset.html#eegprep.loadset">loadset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.loadtxt.html#eegprep.loadtxt">loadtxt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.loc_subsets.html#eegprep.loc_subsets">loc_subsets() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.LOCAL">LOCAL (CatalogSourceType attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.lower">lower() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.lower">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.lower">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.lstrip">lstrip() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.lstrip">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.lstrip">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.maintainer">maintainer (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.maintainer">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.make_timewarp.html#eegprep.make_timewarp">make_timewarp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.maketrans">maketrans() (CatalogSourceType static method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.maketrans">(ExtensionSourceType static method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.maketrans">(ExtensionStatus static method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.mapcorr.html#eegprep.mapcorr">mapcorr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.mapped_copy">mapped_copy() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.mark_current_saved">mark_current_saved() (EEGPrepSession method)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Marker"><strong>Marker</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.matcorr.html#eegprep.matcorr">matcorr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.matlab_assign">matlab_assign() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CallbackSpec.html#eegprep.CallbackSpec.matlab_callback">matlab_callback (CallbackSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.matperm.html#eegprep.matperm">matperm() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.matsel.html#eegprep.matsel">matsel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.mattocell.html#eegprep.mattocell">mattocell() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Mean"><strong>Mean</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.mean">mean() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.means.html#eegprep.means">means() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Median"><strong>Median</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData">MemmapData (class in eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.menu_statuses">menu_statuses() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.menus">menus (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationIssue.html#eegprep.CatalogValidationIssue.message">message (CatalogValidationIssue attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.minphaserceps.html#eegprep.minphaserceps">minphaserceps() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.MISSING_DEPENDENCY">MISSING_DEPENDENCY (ExtensionStatus attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult.missing_dependency">missing_dependency (ExtensionValidationResult attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.mmo.html#eegprep.mmo">mmo() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-MNE"><strong>MNE</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.mne2eeg.html#eegprep.mne2eeg">mne2eeg() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.mne2eeg_epochs.html#eegprep.mne2eeg_epochs">mne2eeg_epochs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.LazyImport.html#eegprep.LazyImport.module">module (LazyImport attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Montage"><strong>Montage</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.movav.html#eegprep.movav">movav() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CallbackSpec.html#eegprep.CallbackSpec.name">name (CallbackSpec attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.name">(ExtensionAction attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.name">(ExtensionCatalogEntry attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionPopFunction.html#eegprep.ExtensionPopFunction.name">(ExtensionPopFunction attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.name">(ExtensionRecord attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.name">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.nan_mean.html#eegprep.nan_mean">nan_mean() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.nan_std.html#eegprep.nan_std">nan_std() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.ndim">ndim (MemmapData property)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Neuroscan"><strong>Neuroscan</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.newcrossf.html#eegprep.newcrossf">newcrossf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.newtimef.html#eegprep.newtimef">newtimef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.newtimefbaseln.html#eegprep.newtimefbaseln">newtimefbaseln() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.newtimefitc.html#eegprep.newtimefitc">newtimefitc() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.newtimefpowerunit.html#eegprep.newtimefpowerunit">newtimefpowerunit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.newtimeftrialbaseln.html#eegprep.newtimeftrialbaseln">newtimeftrialbaseln() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Noise"><strong>Noise</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Normalization"><strong>Normalization</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.notify_changed">notify_changed() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.numdim.html#eegprep.numdim">numdim() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-Offline-Processing"><strong>Offline Processing</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogValidationReport.html#eegprep.CatalogValidationReport.ok">ok (CatalogValidationReport property)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionValidationResult.html#eegprep.ExtensionValidationResult.ok">(ExtensionValidationResult property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.ok_label">ok_label (DialogSpec attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.openbdf.html#eegprep.openbdf">openbdf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.optimal_kmeans.html#eegprep.optimal_kmeans">optimal_kmeans() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionDependency.html#eegprep.ExtensionDependency.optional">optional (ExtensionDependency attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.options.html#eegprep.options">options() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Outlier"><strong>Outlier</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.pac.html#eegprep.pac">pac() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pac_cont.html#eegprep.pac_cont">pac_cont() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionDependency.html#eegprep.ExtensionDependency.package">package (ExtensionDependency attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource.package">(ExtensionResource attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.package_data_resources">package_data_resources (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.package_name">package_name (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.package_name">(ExtensionRecord attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.package_name">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Parallel-Processing"><strong>Parallel Processing</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CallbackSpec.html#eegprep.CallbackSpec.params">params (CallbackSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.parsetxt.html#eegprep.parsetxt">parsetxt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.partition">partition() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.partition">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.partition">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.path">path (ExtensionMenu attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource.path">(ExtensionResource attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.path">(MemmapData property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.pcexpand.html#eegprep.pcexpand">pcexpand() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pcsquash.html#eegprep.pcsquash">pcsquash() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.perminv.html#eegprep.perminv">perminv() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Phase"><strong>Phase</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Picard-ICA"><strong>Picard ICA</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.picard.html#eegprep.picard">picard() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Pipeline"><strong>Pipeline</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.plotcurve.html#eegprep.plotcurve">plotcurve() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.plotfresp.html#eegprep.plotfresp">plotfresp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.plottopo.html#eegprep.plottopo">plottopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.plugin_menu.html#eegprep.plugin_menu">plugin_menu() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.plugin_status.html#eegprep.plugin_status">plugin_status() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.PLUGINLIST">PLUGINLIST (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.point2lat.html#eegprep.point2lat">point2lat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_addindepvar.html#eegprep.pop_addindepvar">pop_addindepvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_adjustevents.html#eegprep.pop_adjustevents">pop_adjustevents() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_autorej.html#eegprep.pop_autorej">pop_autorej() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_averef.html#eegprep.pop_averef">pop_averef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_biosig.html#eegprep.pop_biosig">pop_biosig() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chancenter.html#eegprep.pop_chancenter">pop_chancenter() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chancoresp.html#eegprep.pop_chancoresp">pop_chancoresp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chanedit.html#eegprep.pop_chanedit">pop_chanedit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chanevent.html#eegprep.pop_chanevent">pop_chanevent() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chanplot.html#eegprep.pop_chanplot">pop_chanplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_chansel.html#eegprep.pop_chansel">pop_chansel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_clean_rawdata.html#eegprep.pop_clean_rawdata">pop_clean_rawdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_clust.html#eegprep.pop_clust">pop_clust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_clustedit.html#eegprep.pop_clustedit">pop_clustedit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_comments.html#eegprep.pop_comments">pop_comments() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_compareerps.html#eegprep.pop_compareerps">pop_compareerps() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_comperp.html#eegprep.pop_comperp">pop_comperp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_copyset.html#eegprep.pop_copyset">pop_copyset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_corrmap.html#eegprep.pop_corrmap">pop_corrmap() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_crossf.html#eegprep.pop_crossf">pop_crossf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_delset.html#eegprep.pop_delset">pop_delset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipfit_gridsearch.html#eegprep.pop_dipfit_gridsearch">pop_dipfit_gridsearch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipfit_headmodel.html#eegprep.pop_dipfit_headmodel">pop_dipfit_headmodel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipfit_loreta.html#eegprep.pop_dipfit_loreta">pop_dipfit_loreta() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipfit_nonlinear.html#eegprep.pop_dipfit_nonlinear">pop_dipfit_nonlinear() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipfit_settings.html#eegprep.pop_dipfit_settings">pop_dipfit_settings() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipparams.html#eegprep.pop_dipparams">pop_dipparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_dipplot.html#eegprep.pop_dipplot">pop_dipplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_editeventfield.html#eegprep.pop_editeventfield">pop_editeventfield() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_editeventvals.html#eegprep.pop_editeventvals">pop_editeventvals() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_editoptions.html#eegprep.pop_editoptions">pop_editoptions() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_editset.html#eegprep.pop_editset">pop_editset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_eegfilt.html#eegprep.pop_eegfilt">pop_eegfilt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_eegfiltnew.html#eegprep.pop_eegfiltnew">pop_eegfiltnew() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_eegplot.html#eegprep.pop_eegplot">pop_eegplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_eegthresh.html#eegprep.pop_eegthresh">pop_eegthresh() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_envtopo.html#eegprep.pop_envtopo">pop_envtopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_epoch.html#eegprep.pop_epoch">pop_epoch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_erpimage.html#eegprep.pop_erpimage">pop_erpimage() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_erpimparams.html#eegprep.pop_erpimparams">pop_erpimparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_erpparams.html#eegprep.pop_erpparams">pop_erpparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_erspparams.html#eegprep.pop_erspparams">pop_erspparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_eventstat.html#eegprep.pop_eventstat">pop_eventstat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_expevents.html#eegprep.pop_expevents">pop_expevents() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_expica.html#eegprep.pop_expica">pop_expica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_export.html#eegprep.pop_export">pop_export() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_exportbids.html#eegprep.pop_exportbids">pop_exportbids() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_fileio.html#eegprep.pop_fileio">pop_fileio() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_fileio_brainvision_mat.html#eegprep.pop_fileio_brainvision_mat">pop_fileio_brainvision_mat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_findmatchingcomps.html#eegprep.pop_findmatchingcomps">pop_findmatchingcomps() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_firma.html#eegprep.pop_firma">pop_firma() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_firpm.html#eegprep.pop_firpm">pop_firpm() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_firpmord.html#eegprep.pop_firpmord">pop_firpmord() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_firws.html#eegprep.pop_firws">pop_firws() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_firwsord.html#eegprep.pop_firwsord">pop_firwsord() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.pop_functions">pop_functions (ExtensionSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_fusechanrej.html#eegprep.pop_fusechanrej">pop_fusechanrej() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_headplot.html#eegprep.pop_headplot">pop_headplot() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.pop_icathresh.html#eegprep.pop_icathresh">pop_icathresh() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_icflag.html#eegprep.pop_icflag">pop_icflag() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_iclabel.html#eegprep.pop_iclabel">pop_iclabel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_iclabel_async.html#eegprep.pop_iclabel_async">pop_iclabel_async() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importbids.html#eegprep.pop_importbids">pop_importbids() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importdata.html#eegprep.pop_importdata">pop_importdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importegimat.html#eegprep.pop_importegimat">pop_importegimat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importepoch.html#eegprep.pop_importepoch">pop_importepoch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importerplab.html#eegprep.pop_importerplab">pop_importerplab() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importevent.html#eegprep.pop_importevent">pop_importevent() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importgroupvar.html#eegprep.pop_importgroupvar">pop_importgroupvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_importpres.html#eegprep.pop_importpres">pop_importpres() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_interp.html#eegprep.pop_interp">pop_interp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_jointprob.html#eegprep.pop_jointprob">pop_jointprob() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_kaiserbeta.html#eegprep.pop_kaiserbeta">pop_kaiserbeta() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_leadfield.html#eegprep.pop_leadfield">pop_leadfield() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_limo.html#eegprep.pop_limo">pop_limo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_limoresults.html#eegprep.pop_limoresults">pop_limoresults() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_listfactors.html#eegprep.pop_listfactors">pop_listfactors() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_load_frombids.html#eegprep.pop_load_frombids">pop_load_frombids() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadbci.html#eegprep.pop_loadbci">pop_loadbci() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadbv.html#eegprep.pop_loadbv">pop_loadbv() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadcnt.html#eegprep.pop_loadcnt">pop_loadcnt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadset.html#eegprep.pop_loadset">pop_loadset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadset_h5.html#eegprep.pop_loadset_h5">pop_loadset_h5() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_loadstudy.html#eegprep.pop_loadstudy">pop_loadstudy() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_mergeset.html#eegprep.pop_mergeset">pop_mergeset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_multifit.html#eegprep.pop_multifit">pop_multifit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_newcrossf.html#eegprep.pop_newcrossf">pop_newcrossf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_newset.html#eegprep.pop_newset">pop_newset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_newtimef.html#eegprep.pop_newtimef">pop_newtimef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_plotdata.html#eegprep.pop_plotdata">pop_plotdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_plottopo.html#eegprep.pop_plottopo">pop_plottopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_preclust.html#eegprep.pop_preclust">pop_preclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_precomp.html#eegprep.pop_precomp">pop_precomp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_prop.html#eegprep.pop_prop">pop_prop() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_prop_extended.html#eegprep.pop_prop_extended">pop_prop_extended() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_read_erpss.html#eegprep.pop_read_erpss">pop_read_erpss() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_readegi.html#eegprep.pop_readegi">pop_readegi() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_readlocs.html#eegprep.pop_readlocs">pop_readlocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_readsegegi.html#eegprep.pop_readsegegi">pop_readsegegi() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejchan.html#eegprep.pop_rejchan">pop_rejchan() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejchanspec.html#eegprep.pop_rejchanspec">pop_rejchanspec() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejcont.html#eegprep.pop_rejcont">pop_rejcont() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejepoch.html#eegprep.pop_rejepoch">pop_rejepoch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejkurt.html#eegprep.pop_rejkurt">pop_rejkurt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejmenu.html#eegprep.pop_rejmenu">pop_rejmenu() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejspec.html#eegprep.pop_rejspec">pop_rejspec() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rejtrend.html#eegprep.pop_rejtrend">pop_rejtrend() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_reref.html#eegprep.pop_reref">pop_reref() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_resample.html#eegprep.pop_resample">pop_resample() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rmbase.html#eegprep.pop_rmbase">pop_rmbase() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_rmdat.html#eegprep.pop_rmdat">pop_rmdat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_runica.html#eegprep.pop_runica">pop_runica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_runscript.html#eegprep.pop_runscript">pop_runscript() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_saveh.html#eegprep.pop_saveh">pop_saveh() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_saveset.html#eegprep.pop_saveset">pop_saveset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_savestudy.html#eegprep.pop_savestudy">pop_savestudy() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_select.html#eegprep.pop_select">pop_select() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_selectcomps.html#eegprep.pop_selectcomps">pop_selectcomps() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_selectevent.html#eegprep.pop_selectevent">pop_selectevent() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_signalstat.html#eegprep.pop_signalstat">pop_signalstat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_snapread.html#eegprep.pop_snapread">pop_snapread() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_specparams.html#eegprep.pop_specparams">pop_specparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_spectopo.html#eegprep.pop_spectopo">pop_spectopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_statparams.html#eegprep.pop_statparams">pop_statparams() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_study.html#eegprep.pop_study">pop_study() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_studydesign.html#eegprep.pop_studydesign">pop_studydesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_studyerp.html#eegprep.pop_studyerp">pop_studyerp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_studywizard.html#eegprep.pop_studywizard">pop_studywizard() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_subcomp.html#eegprep.pop_subcomp">pop_subcomp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_timef.html#eegprep.pop_timef">pop_timef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_timtopo.html#eegprep.pop_timtopo">pop_timtopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_topochansel.html#eegprep.pop_topochansel">pop_topochansel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_topoplot.html#eegprep.pop_topoplot">pop_topoplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_viewprops.html#eegprep.pop_viewprops">pop_viewprops() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.pop_wrapper">pop_wrapper() (EEGPrepConsoleWorkspace method)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_writeeeg.html#eegprep.pop_writeeeg">pop_writeeeg() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_writelocs.html#eegprep.pop_writelocs">pop_writelocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pop_xfirws.html#eegprep.pop_xfirws">pop_xfirws() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.pophelp.html#eegprep.pophelp">pophelp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.posact.html#eegprep.posact">posact() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Power-Spectral-Density-PSD"><strong>Power Spectral Density (PSD)</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Preprocessing"><strong>Preprocessing</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Principal-Component-Analysis-PCA"><strong>Principal Component Analysis (PCA)</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.PRIVATE">PRIVATE (CatalogSourceType attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.promax.html#eegprep.promax">promax() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepConsoleWorkspace.html#eegprep.EEGPrepConsoleWorkspace.pull_from_session">pull_from_session() (EEGPrepConsoleWorkspace method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.PYPI">PYPI (CatalogSourceType attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-Quality-Assurance"><strong>Quality Assurance</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.quantile.html#eegprep.quantile">quantile() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.questdlg2.html#eegprep.questdlg2">questdlg2() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource.read_bytes">read_bytes() (ExtensionResource method)</a>
+</li>
+      <li><a href="api/generated/eegprep.read_erpss.html#eegprep.read_erpss">read_erpss() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionResource.html#eegprep.ExtensionResource.read_text">read_text() (ExtensionResource method)</a>
+</li>
+      <li><a href="api/generated/eegprep.readbdf.html#eegprep.readbdf">readbdf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readeetraklocs.html#eegprep.readeetraklocs">readeetraklocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readegi.html#eegprep.readegi">readegi() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readegihdr.html#eegprep.readegihdr">readegihdr() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readegilocs.html#eegprep.readegilocs">readegilocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readelp.html#eegprep.readelp">readelp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readlocs.html#eegprep.readlocs">readlocs() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readneurodat.html#eegprep.readneurodat">readneurodat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.readtxtfile.html#eegprep.readtxtfile">readtxtfile() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Real-time-Processing"><strong>Real-time Processing</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.realproba.html#eegprep.realproba">realproba() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRegistry.html#eegprep.ExtensionRegistry.records">records (ExtensionRegistry property)</a>
+</li>
+      <li><a href="api/generated/eegprep.rejkurt.html#eegprep.rejkurt">rejkurt() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rejtrend.html#eegprep.rejtrend">rejtrend() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.remove_change_listener">remove_change_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.remove_command_echo_listener">remove_command_echo_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.remove_gui_action_listener">remove_gui_action_listener() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.remove_history">remove_history() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.removeprefix">removeprefix() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.removeprefix">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.removeprefix">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.removesuffix">removesuffix() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.removesuffix">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.removesuffix">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.replace">replace() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.replace">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.replace">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.repository_url">repository_url (ExtensionCatalogEntry attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Reproducibility"><strong>Reproducibility</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.require_dataset_state_unchanged">require_dataset_state_unchanged() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.reref.html#eegprep.reref">reref() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.resample.html#eegprep.resample">resample() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Resampling"><strong>Resampling</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.reshape">reshape() (MemmapData method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.resize">resize() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.retrieve">retrieve() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rfind">rfind() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rfind">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rfind">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rindex">rindex() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rindex">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rindex">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rjust">rjust() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rjust">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rjust">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.rmart.html#eegprep.rmart">rmart() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rmbase.html#eegprep.rmbase">rmbase() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rmsave.html#eegprep.rmsave">rmsave() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.robust_kmeans.html#eegprep.robust_kmeans">robust_kmeans() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.row_spacing">row_spacing (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rpartition">rpartition() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rpartition">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rpartition">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.rsadjust.html#eegprep.rsadjust">rsadjust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rsfit.html#eegprep.rsfit">rsfit() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rsget.html#eegprep.rsget">rsget() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rspdfsolv.html#eegprep.rspdfsolv">rspdfsolv() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.rspfunc.html#eegprep.rspfunc">rspfunc() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rsplit">rsplit() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rsplit">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rsplit">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.rstrip">rstrip() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.rstrip">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.rstrip">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.runamica.html#eegprep.runamica">runamica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runica.html#eegprep.runica">runica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runica_ml2.html#eegprep.runica_ml2">runica_ml2() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runica_mlb.html#eegprep.runica_mlb">runica_mlb() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runicalowmem.html#eegprep.runicalowmem">runicalowmem() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runpca.html#eegprep.runpca">runpca() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.runpca2.html#eegprep.runpca2">runpca2() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-Sampling-Rate"><strong>Sampling Rate</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.savefig.html#eegprep.savefig">savefig() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.saveset.html#eegprep.saveset">saveset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.sbplot.html#eegprep.sbplot">sbplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.scanfold.html#eegprep.scanfold">scanfold() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.scrollable">scrollable (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.seemovie.html#eegprep.seemovie">seemovie() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.select.html#eegprep.select">select() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.select_multiple_datasets.html#eegprep.select_multiple_datasets">select_multiple_datasets() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.select_study">select_study() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.selected_dataset_indices">selected_dataset_indices() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.separator">separator (ExtensionMenu attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.set_study">set_study() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.setfont.html#eegprep.setfont">setfont() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.shape">shape (MemmapData property)</a>
+</li>
+      <li><a href="api/generated/eegprep.shortread.html#eegprep.shortread">shortread() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.show_events.html#eegprep.show_events">show_events() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.show_help_button">show_help_button (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.shuffle.html#eegprep.shuffle">shuffle() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Signal-to-Noise-Ratio-SNR"><strong>Signal-to-Noise Ratio (SNR)</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.signalstat.html#eegprep.signalstat">signalstat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.size">size (DialogSpec attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.size">(MemmapData property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.slider.html#eegprep.slider">slider() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.snapread.html#eegprep.snapread">snapread() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalog.html#eegprep.ExtensionCatalog.source">source (ExtensionCatalog attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.source_label">source_label (ExtensionCatalogEntry property)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.source_type">source_type (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.source_type">(ExtensionRecord attribute)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.source_type">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.source_url">source_url (ExtensionCatalogEntry attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.spec">spec (ExtensionRecord attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.spectopo.html#eegprep.spectopo">spectopo() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Spectrogram"><strong>Spectrogram</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.spher.html#eegprep.spher">spher() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.split">split() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.split">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.split">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.splitlines">splitlines() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.splitlines">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.splitlines">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Standard-Deviation"><strong>Standard Deviation</strong></a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Standardization"><strong>Standardization</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.startswith">startswith() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.startswith">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.startswith">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.stat_surrogate_ci.html#eegprep.stat_surrogate_ci">stat_surrogate_ci() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.stat_surrogate_pvals.html#eegprep.stat_surrogate_pvals">stat_surrogate_pvals() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.statcond.html#eegprep.statcond">statcond() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.statcondfieldtrip.html#eegprep.statcondfieldtrip">statcondfieldtrip() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionRecord.html#eegprep.ExtensionRecord.status">status (ExtensionRecord attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_addvarlevel.html#eegprep.std_addvarlevel">std_addvarlevel() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_apcluster.html#eegprep.std_apcluster">std_apcluster() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_builddesignmat.html#eegprep.std_builddesignmat">std_builddesignmat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_centroid.html#eegprep.std_centroid">std_centroid() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkconsist.html#eegprep.std_checkconsist">std_checkconsist() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkdatasession.html#eegprep.std_checkdatasession">std_checkdatasession() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkdatasetinfo.html#eegprep.std_checkdatasetinfo">std_checkdatasetinfo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkdesign.html#eegprep.std_checkdesign">std_checkdesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkfiles.html#eegprep.std_checkfiles">std_checkfiles() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_checkset.html#eegprep.std_checkset">std_checkset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_clustplot.html#eegprep.std_clustplot">std_clustplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_combtrialinfo.html#eegprep.std_combtrialinfo">std_combtrialinfo() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.std_createclust.html#eegprep.std_createclust">std_createclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_dipoleclusters.html#eegprep.std_dipoleclusters">std_dipoleclusters() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_dipplot.html#eegprep.std_dipplot">std_dipplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_editset.html#eegprep.std_editset">std_editset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_erpplot.html#eegprep.std_erpplot">std_erpplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_erspplot.html#eegprep.std_erspplot">std_erspplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_findgroupvars.html#eegprep.std_findgroupvars">std_findgroupvars() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_findoutlierclust.html#eegprep.std_findoutlierclust">std_findoutlierclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_findsameica.html#eegprep.std_findsameica">std_findsameica() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_getindvar.html#eegprep.std_getindvar">std_getindvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_gettrialsind.html#eegprep.std_gettrialsind">std_gettrialsind() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_indvarmatch.html#eegprep.std_indvarmatch">std_indvarmatch() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_interp.html#eegprep.std_interp">std_interp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_itcplot.html#eegprep.std_itcplot">std_itcplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_limo.html#eegprep.std_limo">std_limo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_limodesign.html#eegprep.std_limodesign">std_limodesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_limoresults.html#eegprep.std_limoresults">std_limoresults() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_makedesign.html#eegprep.std_makedesign">std_makedesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_maketrialinfo.html#eegprep.std_maketrialinfo">std_maketrialinfo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_mergeclust.html#eegprep.std_mergeclust">std_mergeclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_movecomp.html#eegprep.std_movecomp">std_movecomp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_moveoutlier.html#eegprep.std_moveoutlier">std_moveoutlier() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_pac.html#eegprep.std_pac">std_pac() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_pacplot.html#eegprep.std_pacplot">std_pacplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_preclust.html#eegprep.std_preclust">std_preclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_precomp.html#eegprep.std_precomp">std_precomp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_prepare_neighbors.html#eegprep.std_prepare_neighbors">std_prepare_neighbors() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readdata.html#eegprep.std_readdata">std_readdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readerp.html#eegprep.std_readerp">std_readerp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readersp.html#eegprep.std_readersp">std_readersp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readfilelimo.html#eegprep.std_readfilelimo">std_readfilelimo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readitc.html#eegprep.std_readitc">std_readitc() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readpac.html#eegprep.std_readpac">std_readpac() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readspec.html#eegprep.std_readspec">std_readspec() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_readtopo.html#eegprep.std_readtopo">std_readtopo() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_rebuilddesign.html#eegprep.std_rebuilddesign">std_rebuilddesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_rejectoutliers.html#eegprep.std_rejectoutliers">std_rejectoutliers() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_renameclust.html#eegprep.std_renameclust">std_renameclust() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_rmalldatafields.html#eegprep.std_rmalldatafields">std_rmalldatafields() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_rmdat.html#eegprep.std_rmdat">std_rmdat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_savedat.html#eegprep.std_savedat">std_savedat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_saveindvar.html#eegprep.std_saveindvar">std_saveindvar() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_selectdataset.html#eegprep.std_selectdataset">std_selectdataset() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_selectdesign.html#eegprep.std_selectdesign">std_selectdesign() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_selsubject.html#eegprep.std_selsubject">std_selsubject() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_specplot.html#eegprep.std_specplot">std_specplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_stat.html#eegprep.std_stat">std_stat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_substudy.html#eegprep.std_substudy">std_substudy() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_topoplot.html#eegprep.std_topoplot">std_topoplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_uniformfiles.html#eegprep.std_uniformfiles">std_uniformfiles() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.std_uniformsetinds.html#eegprep.std_uniformsetinds">std_uniformsetinds() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.store_current">store_current() (EEGPrepSession method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.string">string (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.strip">strip() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.strip">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.strip">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.EEGPrepSession.html#eegprep.EEGPrepSession.STUDY">STUDY (EEGPrepSession attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.style">style (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.sum">sum() (MemmapData method)</a>
+</li>
+      <li><a href="api/generated/eegprep.supergui.html#eegprep.supergui">supergui() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.surrogdistrib.html#eegprep.surrogdistrib">surrogdistrib() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.swapcase">swapcase() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.swapcase">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.swapcase">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.T">T (MemmapData property)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.tag">tag (ControlSpec attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.tag">(ExtensionMenu attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionAction.html#eegprep.ExtensionAction.target">target (ExtensionAction attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionPopFunction.html#eegprep.ExtensionPopFunction.target">(ExtensionPopFunction attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.teststat.html#eegprep.teststat">teststat() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.tf_cycle_calc.html#eegprep.tf_cycle_calc">tf_cycle_calc() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Threshold"><strong>Threshold</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.timef.html#eegprep.timef">timef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.timefreq.html#eegprep.timefreq">timefreq() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.timewarp.html#eegprep.timewarp">timewarp() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.timtopo.html#eegprep.timtopo">timtopo() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.title">title (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.title">title() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.title">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.title">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.tooltip">tooltip (ControlSpec attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.tooltip">(ExtensionMenu attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.topoplot.html#eegprep.topoplot">topoplot() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.translate">translate() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.translate">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.translate">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="user_guide/glossary.html#term-Trial"><strong>Trial</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ttest2_cell.html#eegprep.ttest2_cell">ttest2_cell() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ttest_cell.html#eegprep.ttest_cell">ttest_cell() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.unique_cell_string.html#eegprep.unique_cell_string">unique_cell_string() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.uniquef.html#eegprep.uniquef">uniquef() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.UNKNOWN">UNKNOWN (ExtensionSourceType attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.UNKNOWN">(ExtensionStatus attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.upper">upper() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.upper">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.upper">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.userdata">userdata (ExtensionMenu attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.validate">validate (DialogSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.validate_catalog_entries.html#eegprep.validate_catalog_entries">validate_catalog_entries() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.validate_catalog_file.html#eegprep.validate_catalog_file">validate_catalog_file() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.validate_extension_spec.html#eegprep.validate_extension_spec">validate_extension_spec() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Validation"><strong>Validation</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.value">value (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.vararg2str.html#eegprep.vararg2str">vararg2str() (in module eegprep)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Variance"><strong>Variance</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.varimax.html#eegprep.varimax">varimax() (in module eegprep)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.varsort.html#eegprep.varsort">varsort() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.vectdata.html#eegprep.vectdata">vectdata() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionCatalogEntry.html#eegprep.ExtensionCatalogEntry.version">version (ExtensionCatalogEntry attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSpec.html#eegprep.ExtensionSpec.version">(ExtensionSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/eegprep.CatalogValidationOptions.html#eegprep.CatalogValidationOptions.version_provider">version_provider() (CatalogValidationOptions method)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionDependency.html#eegprep.ExtensionDependency.version_spec">version_spec (ExtensionDependency attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.vis_artifacts.html#eegprep.vis_artifacts">vis_artifacts() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.vis_artifacts_diagnostics.html#eegprep.vis_artifacts_diagnostics">vis_artifacts_diagnostics() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ExtensionMenu.html#eegprep.ExtensionMenu.visibility">visibility (ExtensionMenu attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.CatalogValidationReport.html#eegprep.CatalogValidationReport.warnings">warnings (CatalogValidationReport attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Wavelet"><strong>Wavelet</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.DialogSpec.html#eegprep.DialogSpec.weighted_columns">weighted_columns (DialogSpec attribute)</a>
+</li>
+      <li><a href="user_guide/glossary.html#term-Whitening"><strong>Whitening</strong></a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.windows.html#eegprep.windows">windows() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.ControlSpec.html#eegprep.ControlSpec.wrap">wrap (ControlSpec attribute)</a>
+</li>
+      <li><a href="api/generated/eegprep.MemmapData.html#eegprep.MemmapData.writable">writable (MemmapData property)</a>
+</li>
+      <li><a href="api/generated/eegprep.writegdf.html#eegprep.writegdf">writegdf() (in module eegprep)</a>
+</li>
+      <li><a href="api/generated/eegprep.writelocs.html#eegprep.writelocs">writelocs() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.ICADefaults.html#eegprep.ICADefaults.YDIR">YDIR (ICADefaults attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/glossary.html#term-Z-score"><strong>Z-score</strong></a>
+</li>
+      <li><a href="api/generated/eegprep.CatalogSourceType.html#eegprep.CatalogSourceType.zfill">zfill() (CatalogSourceType method)</a>
+
+      <ul>
+        <li><a href="api/generated/eegprep.ExtensionSourceType.html#eegprep.ExtensionSourceType.zfill">(ExtensionSourceType method)</a>
+</li>
+        <li><a href="api/generated/eegprep.ExtensionStatus.html#eegprep.ExtensionStatus.zfill">(ExtensionStatus method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/eegprep.zica.html#eegprep.zica">zica() (in module eegprep)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, EEGPrep contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

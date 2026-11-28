@@ -1,0 +1,9 @@
+﻿ControlSpec
+===========
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ControlSpec
+   :members:
+   :inherited-members:
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿LazyImport
+==========
+
+.. currentmodule:: eegprep
+
+.. autoclass:: LazyImport
+   :members:
+   :inherited-members:
+   :show-inheritance:

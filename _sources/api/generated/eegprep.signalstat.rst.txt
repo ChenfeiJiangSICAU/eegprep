@@ -1,0 +1,6 @@
+﻿signalstat
+==========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: signalstat

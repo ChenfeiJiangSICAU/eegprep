@@ -1,0 +1,6 @@
+﻿eeglab
+======
+
+.. currentmodule:: eegprep
+
+.. autofunction:: eeglab

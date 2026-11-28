@@ -1,0 +1,9 @@
+﻿ExtensionDependency
+===================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionDependency
+   :members:
+   :inherited-members:
+   :show-inheritance:

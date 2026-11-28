@@ -1,0 +1,6 @@
+﻿angtimewarp
+===========
+
+.. currentmodule:: eegprep
+
+.. autofunction:: angtimewarp

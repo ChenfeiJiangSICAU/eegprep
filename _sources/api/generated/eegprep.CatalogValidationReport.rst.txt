@@ -1,0 +1,9 @@
+﻿CatalogValidationReport
+=======================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: CatalogValidationReport
+   :members:
+   :inherited-members:
+   :show-inheritance:

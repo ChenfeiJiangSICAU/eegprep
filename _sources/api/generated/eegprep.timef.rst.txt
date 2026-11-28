@@ -1,0 +1,6 @@
+﻿timef
+=====
+
+.. currentmodule:: eegprep
+
+.. autofunction:: timef

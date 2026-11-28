@@ -1,0 +1,9 @@
+﻿ExtensionCatalogEntry
+=====================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionCatalogEntry
+   :members:
+   :inherited-members:
+   :show-inheritance:

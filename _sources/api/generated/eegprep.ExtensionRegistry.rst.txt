@@ -1,0 +1,9 @@
+﻿ExtensionRegistry
+=================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionRegistry
+   :members:
+   :inherited-members:
+   :show-inheritance:

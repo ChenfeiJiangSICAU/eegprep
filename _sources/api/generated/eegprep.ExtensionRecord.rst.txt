@@ -1,0 +1,9 @@
+﻿ExtensionRecord
+===============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionRecord
+   :members:
+   :inherited-members:
+   :show-inheritance:

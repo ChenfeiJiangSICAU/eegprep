@@ -1,0 +1,6 @@
+﻿newtimeftrialbaseln
+===================
+
+.. currentmodule:: eegprep
+
+.. autofunction:: newtimeftrialbaseln

@@ -1,0 +1,9 @@
+﻿CallbackSpec
+============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: CallbackSpec
+   :members:
+   :inherited-members:
+   :show-inheritance:

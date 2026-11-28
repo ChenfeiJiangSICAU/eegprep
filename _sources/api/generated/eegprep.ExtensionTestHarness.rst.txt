@@ -1,0 +1,9 @@
+﻿ExtensionTestHarness
+====================
+
+.. currentmodule:: eegprep
+
+.. autoclass:: ExtensionTestHarness
+   :members:
+   :inherited-members:
+   :show-inheritance:

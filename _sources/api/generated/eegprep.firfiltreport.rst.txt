@@ -1,0 +1,6 @@
+﻿firfiltreport
+=============
+
+.. currentmodule:: eegprep
+
+.. autofunction:: firfiltreport

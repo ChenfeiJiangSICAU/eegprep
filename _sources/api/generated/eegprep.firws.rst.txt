@@ -1,0 +1,6 @@
+﻿firws
+=====
+
+.. currentmodule:: eegprep
+
+.. autofunction:: firws

@@ -1,0 +1,6 @@
+﻿pac
+===
+
+.. currentmodule:: eegprep
+
+.. autofunction:: pac

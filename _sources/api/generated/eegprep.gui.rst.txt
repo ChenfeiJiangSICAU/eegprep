@@ -1,0 +1,6 @@
+﻿gui
+===
+
+.. currentmodule:: eegprep
+
+.. autofunction:: gui

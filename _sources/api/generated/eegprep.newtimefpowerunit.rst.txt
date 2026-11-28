@@ -1,0 +1,6 @@
+﻿newtimefpowerunit
+=================
+
+.. currentmodule:: eegprep
+
+.. autofunction:: newtimefpowerunit

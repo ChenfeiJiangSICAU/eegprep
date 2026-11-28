@@ -1,0 +1,9 @@
+﻿EEGPrepSession
+==============
+
+.. currentmodule:: eegprep
+
+.. autoclass:: EEGPrepSession
+   :members:
+   :inherited-members:
+   :show-inheritance:
